@@ -9,7 +9,7 @@ const FADE =
   <div class="footer-fade" aria-hidden="true" style={`background: ${FADE}`}></div>
   <div class="footer-top container">
     <div class="footer-email">
-      <a class="body" href={`mailto:${site.email}`}>{site.email}</a>
+      {site.email && <a class="body" href={`mailto:${site.email}`}>{site.email}</a>}
       <div class="footer-available">
         <span class="footer-dot" aria-hidden="true"></span>
         <p class="body">Available for work</p>

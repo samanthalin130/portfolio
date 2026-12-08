@@ -14,6 +14,13 @@ const slides = projects.map((p) => ({
 const n = slides.length;
 ---
 <section id="hero" class="hero container">
+  <div class="personal-hero">
+    <p class="eyebrow"><span class="status-dot"></span> HUMAN BEHAVIOR × TECHNOLOGY</p>
+    <h1>Hi, I’m Samantha.<br/><span>Designing with human experience in mind.</span></h1>
+    <div class="personal-hero-bottom"><p class="body">Interdisciplinary designer and researcher working across artificial intelligence, behavioral science and human-computer interaction.</p><a class="personal-link" href="#work">Explore selected work <span aria-hidden="true">↘</span></a></div>
+  </div>
+  <div id="work" class="work-label"><span class="eyebrow">SELECTED WORK</span><span class="caption muted">02 FEATURED PROJECTS</span></div>
+  <div class="quick-projects" aria-label="Featured projects">{slides.map((s, i) => <a href={s.link}><span class="caption muted">0{i+1}</span><span>{s.title}</span><span aria-hidden="true">↗</span></a>)}</div>
   <div class="hero-stage">
     <div style="width: 100%; position: relative; display: flex; flex-direction: column; align-items: center">
       <div class="pc-root" style={`--n: ${n}`} data-carousel data-slides={JSON.stringify(slides.map((s) => s.src))}>
@@ -62,6 +69,6 @@ const n = slides.length;
     </div>
   </div>
   <div class="hero-bottom">
-    <h1 class="body balance hero-heading">{site.tagline}</h1>
+    <p class="body balance hero-heading">{site.tagline}</p>
   </div>
 </section>

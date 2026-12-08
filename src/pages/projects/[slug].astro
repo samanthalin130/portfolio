@@ -20,7 +20,7 @@ const hasBody = Boolean(project.body?.trim());
 ---
 <Base title={`${p.title} | ${site.name}`} description={p.overview}>
   <Topbar path={`/projects/${project.id}`} />
-  <main>
+  <main class:list={["project-world", project.id === "aurapod" ? "project-aura" : "project-crown"]}>
     <section class="project-hero">
       <div class="project-head">
         <p class="body">{p.category}</p>
@@ -36,6 +36,8 @@ const hasBody = Boolean(project.body?.trim());
         <div class="project-col">
           <h2 class="body muted">Overview</h2>
           <p class="body">{p.overview}</p>
+          {project.id === "aurapod" ? <a class="personal-link project-cta" href="/case-studies/aurapod-v6.html">Explore interactive case study (V6 preview) ↗</a> : <a class="personal-link project-cta" href="https://crown-analysis-tawny.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Crown Analysis ↗</a>}
+          {project.id === "crown-analysis" && <p class="caption muted">Cover artwork is illustrative. Original project imagery will replace it before publication.</p>}
           {hasBody && <div class="project-md" set:html={project.rendered?.html} />}
         </div>
         <div class="project-col">

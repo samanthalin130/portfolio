@@ -8,7 +8,7 @@ const { about } = site;
   <div class="about-stage">
     <div class="about-parallax" data-parallax>
       <div class="about-media">
-        <img src="/assets/portrait.webp" alt={`${site.name}, ${site.role.toLowerCase()}`} loading="lazy" />
+        <img src="/assets/identity.webp" alt="" loading="lazy" />
       </div>
     </div>
     <div class="about-scrim" aria-hidden="true"></div>
@@ -24,9 +24,7 @@ const { about } = site;
           <ScrollFade>
             <div class="about-paragraphs">
               <p class="body balance">{about.bio}</p>
-              <p class="body balance">
-                {about.contactLead} <a href={`mailto:${site.email}`} style="color: var(--white)">{site.email}</a> {about.contactTail}
-              </p>
+
             </div>
           </ScrollFade>
           <p class="body muted">{site.name.toUpperCase()} — {site.year}</p>

@@ -1,82 +1,175 @@
 {
-  "name": "Elias Vent",
-  "role": "Product & Motion Designer",
-  "tagline": "Interfaces that move — and move people. A decade turning complex products into simple, living experiences.",
-  "email": "hello@example.com",
-  "phone": { "label": "+1 (202) 555-0142", "href": "tel:+12025550142" },
+  "name": "Samantha Lin",
+  "role": "AI · Research · Interaction Design",
+  "tagline": "I explore how technology can better understand, interact with, and support the complexities of human experience.",
+  "email": "",
+  "phone": {
+    "label": "",
+    "href": ""
+  },
   "year": "2026",
   "nav": [
-    { "label": "Home", "href": "/" },
-    { "label": "About", "href": "/#about-alt" },
-    { "label": "Contact me", "href": "/#contact" }
+    {
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
+      "label": "About",
+      "href": "/#about-alt"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
   ],
   "footerNav": [
-    { "label": "Works", "href": "/#work" },
-    { "label": "About", "href": "/#about-alt" },
-    { "label": "Contact me", "href": "/#contact" }
+    {
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
+      "label": "About",
+      "href": "/#about-alt"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
   ],
-  "socials": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Twitter (X)", "href": "https://x.com" },
-    { "label": "Threads", "href": "https://www.threads.com" }
-  ],
+  "socials": [],
   "about": {
-    "statement": "I shape the product where design, motion, and code meet, bringing it to life with essential animation",
-    "bio": "I’m Elias, a freelance Product & Motion Designer in Berlin, working remotely. For a decade, I’ve simplified complex products for startups and global brands. Before going independent, I led design at two startups.",
-    "contactLead": "For enquiries or collaborations just reach out to",
-    "contactTail": "and let’s start talking."
+    "statement": "Human behavior is the starting point. Technology is the medium.",
+    "bio": "My background spans psychology, sociology, anthropology, and human-computer interaction. Working in behavioral therapy and residential recovery care shaped how I think about people, uncertainty, trust, and the responsibility that comes with designing technology for them. Today, I bring that perspective to AI research, product design, and emerging interfaces.",
+    "contactLead": "",
+    "contactTail": ""
   },
   "awards": [
-    { "project": "PACE", "award": "SITE OF THE DAY", "year": "2025", "cover": "/assets/award-pace.webp", "alt": "Interface of mobile app" },
-    { "project": "FAUNA", "award": "DEVELOPER AWARD", "year": "2023", "cover": "/assets/award-fauna.webp", "alt": "Demonstration of the logo on the can" },
-    { "project": "LUMEN", "award": "SITE OF THE DAY", "year": "2024", "cover": "/assets/award-lumen.webp", "alt": "Laptop screen with dashboard" },
-    { "project": "NOVA", "award": "FWA OF THE DAY", "year": "2022", "cover": "/assets/award-nova.webp", "alt": "Phone with a dashboard" },
-    { "project": "HALO", "award": "CSS DESIGN AWARD", "year": "2023", "cover": "/assets/award-halo.webp", "alt": "Mockups with interface" },
-    { "project": "ORBIT", "award": "SITE OF THE DAY", "year": "2024", "cover": "/assets/award-orbit.webp", "alt": "Tablet with a dashboard" },
-    { "project": "VARIOUS PROJECTS", "award": "9 HONORABLE MENTIONS", "year": "2019-25", "cover": "/assets/award-various.webp", "alt": "Tablet with a dashboard" }
+    {
+      "project": "Elisava · Barcelona",
+      "award": "Master’s in Human-Computer Interaction and Artificial Intelligence (degree title to confirm)",
+      "year": "Master’s",
+      "cover": "",
+      "alt": ""
+    },
+    {
+      "project": "UC Irvine",
+      "award": "Psychology, Sociology minor · Magna Cum Laude · 3.87 GPA",
+      "year": "Bachelor’s",
+      "cover": "",
+      "alt": ""
+    },
+    {
+      "project": "City College of San Francisco",
+      "award": "Psychology · Sociology · Anthropology · Liberal Arts and Sciences: Social and Behavioral Sciences",
+      "year": "4 associate degrees",
+      "cover": "",
+      "alt": ""
+    }
   ],
   "principles": [
-    { "title": "Design sits at the strategy table", "description": "Good design starts before the first pixel — I get involved early, where the real decisions are made.", "icon": "target", "image": "/assets/principle-1.webp", "alt": "Blurred charcoal and cream abstract streaks" },
-    { "title": "Motion with meaning, never decoration", "description": "Every animation earns its place. I use motion to guide, explain, and make things feel inevitable.", "icon": "sparkles", "image": "/assets/principle-2.webp", "alt": "Blurred blue-grey abstract streaks" },
-    { "title": "Simple, for everyone", "description": "Complexity is easy, clarity is hard. I simplify until the product feels obvious to use.", "icon": "smile", "image": "/assets/principle-3.webp", "alt": "Blurred green abstract streaks" },
-    { "title": "Curious and always learning", "description": "I stay close to new tools and ideas, so your product never feels a step behind.", "icon": "compass", "image": "/assets/principle-4.webp", "alt": "Blurred orange abstract streaks" }
+    {
+      "title": "Start with people",
+      "description": "Understand the behavior, context and needs behind an interface before deciding what to build.",
+      "icon": "target",
+      "image": "/assets/principle-1.webp",
+      "alt": "Decorative abstract lines"
+    },
+    {
+      "title": "Make research tangible",
+      "description": "Translate evidence into design choices, interactions and working prototypes.",
+      "icon": "sparkles",
+      "image": "/assets/principle-2.webp",
+      "alt": "Decorative abstract lines"
+    },
+    {
+      "title": "Design for trust",
+      "description": "Give people agency, communicate uncertainty, and respect the limits of a system.",
+      "icon": "smile",
+      "image": "/assets/principle-3.webp",
+      "alt": "Decorative abstract lines"
+    },
+    {
+      "title": "Stay curious",
+      "description": "Explore unfamiliar tools and disciplines when they offer a better way to understand a problem.",
+      "icon": "compass",
+      "image": "/assets/principle-4.webp",
+      "alt": "Decorative abstract lines"
+    }
   ],
-  "ticker": "DESIGN · MOTION · CODE · AND EVERYTHING IN BETWEEN",
+  "ticker": "PSYCHOLOGY · AI · HCI · RESEARCH · DESIGN · ",
   "services": [
-    { "name": "Product Design", "image": "/assets/orbit-5.webp", "alt": "Analytics dashboard on a laptop resting on a rock", "captions": ["Web & App UI", "User Flows", "Prototyping"] },
-    { "name": "Motion & Interaction", "image": "/assets/orbit-8.webp", "alt": "Two runners in motion with red light trails", "captions": ["Micro-interactions", "Scroll & Transitions", "Prototyped Motion"] },
-    { "name": "Design Systems", "image": "/assets/orbit-4.webp", "alt": "Analytics dashboard on a desktop monitor with cacti", "captions": ["Component Libraries", "Tokens & Foundations", "Documentation"] },
-    { "name": "Brand & Web", "image": "/assets/orbit-3.webp", "alt": "Health platform landing page on a laptop", "captions": ["Visual Identity", "Landing Pages", "Framer Build"] }
+    {
+      "name": "Human-centered AI",
+      "image": "/assets/aurapod-ui-3.webp",
+      "alt": "AuraPod interface confirmation screen",
+      "captions": [
+        "AI interaction design",
+        "Human agency and trust",
+        "Responsible AI"
+      ]
+    },
+    {
+      "name": "Research",
+      "image": "/assets/crown-editorial.webp",
+      "alt": "Illustrative abstract wave artwork, not EEG data",
+      "captions": [
+        "Behavioral science",
+        "Literature synthesis",
+        "BCI exploration"
+      ]
+    },
+    {
+      "name": "Product & interaction",
+      "image": "/assets/aurapod-ui-2.webp",
+      "alt": "AuraPod check-in interface",
+      "captions": [
+        "Product strategy",
+        "User flows",
+        "Interactive prototyping"
+      ]
+    },
+    {
+      "name": "Creative technology",
+      "image": "/assets/aurapod-cover.webp",
+      "alt": "AuraPod architectural concept imagery",
+      "captions": [
+        "Multisensory experiences",
+        "Visual storytelling",
+        "Physical and digital interfaces"
+      ]
+    }
   ],
   "gallery": {
-    "heading": "Each new project is a step forward — ",
-    "headingMuted": "a chance to learn and grow",
-    "images": [
-      { "src": "/assets/orbit-1.webp", "alt": "Fitness dashboard app on a phone in the dark" },
-      { "src": "/assets/orbit-2.webp", "alt": "Holographic dashboard floating above a glass laptop" },
-      { "src": "/assets/orbit-3.webp", "alt": "Health platform landing page on a laptop" },
-      { "src": "/assets/orbit-4.webp", "alt": "Analytics dashboard on a desktop monitor with cacti" },
-      { "src": "/assets/orbit-5.webp", "alt": "Analytics dashboard on a laptop resting on a rock" },
-      { "src": "/assets/orbit-6.webp", "alt": "Hand holding a phone at golden hour" },
-      { "src": "/assets/orbit-7.webp", "alt": "Laptop showing a dashboard on a red velvet couch" },
-      { "src": "/assets/orbit-8.webp", "alt": "Two runners in motion with red light trails" },
-      { "src": "/assets/orbit-9.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-10.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-11.webp", "alt": "Project work sample" },
-      { "src": "/assets/orbit-12.webp", "alt": "Project work sample" }
-    ]
+    "heading": "A curiosity for what technology can become. ",
+    "headingMuted": "",
+    "images": []
   },
   "faq": [
-    { "q": "What kind of work do you take on?", "a": "Product design and interface motion for digital products — mostly startups shaping a first release, and teams rebuilding a core experience. Most engagements combine product design, motion and a design system." },
-    { "q": "How do you work with clients?", "a": "Remotely from Berlin, in focused blocks. A typical project runs six to ten weeks: a week of research and scoping, then design sprints with weekly reviews, ending with a handover of files, motion specs and a system your team can extend." },
-    { "q": "Do you work with development teams?", "a": "Yes. I design in production terms — real components, real states, real motion specs — and stay involved through build so what ships matches what was designed. I can also implement front-end work myself." },
-    { "q": "What does a project cost?", "a": "Every project is quoted as a fixed fee based on scope, so there are no hourly surprises. Retainers are available when product work is ongoing." },
-    { "q": "How soon can you start?", "a": "Usually within two to four weeks. Send a short brief through the form below and you’ll get a reply within a day with availability and next steps." }
+    {
+      "q": "Behavioral health · Alta Mira Recovery Programs",
+      "a": "Residential detox support, behavioral crisis de-escalation, safety observations, and multidisciplinary care coordination."
+    },
+    {
+      "q": "Behavioral therapy · ACES ABA & McRory Pediatrics",
+      "a": "Individualized behavioral interventions, longitudinal data collection, and collaboration with supervising behavior analysts."
+    },
+    {
+      "q": "Human-centered AI · Elisava",
+      "a": "Independent research, interaction design and prototyping for AuraPod AI, a multisensory regulation system."
+    },
+    {
+      "q": "Brain-computer interfaces · GFT Digital Innovation Lab exploration",
+      "a": "Explored consumer EEG, adaptive interfaces and data visualization using the Neurosity Crown."
+    }
   ],
   "contact": {
-    "heading": "To start a project, collaborate, or discuss, this is the best place to begin",
+    "heading": "Let’s build something worth understanding.",
     "label": "GET IN TOUCH",
-    "text": "Tell me a bit about what you're working on — I'll get back to you within a day"
+    "text": "Open to opportunities in human-centered AI, product design and research."
   },
-  "ring": ["/assets/ring-1.webp", "/assets/ring-2.webp", "/assets/ring-3.webp", "/assets/ring-4.webp", "/assets/ring-5.webp", "/assets/ring-6.webp", "/assets/ring-7.webp"]
+  "ring": [
+    "/assets/aurapod-cover.webp",
+    "/assets/crown-editorial.webp",
+    "/assets/identity.webp"
+  ]
 }
