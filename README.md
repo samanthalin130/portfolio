@@ -1,30 +1,61 @@
-# Portfolio
+# Portfolio — redesign branch
 
-Source for [samanthalin.vercel.app](https://samanthalin.vercel.app/), a case
-study site for **AuraPod AI**, my master's thesis at Elisava Barcelona.
+Work-in-progress rebuild of [samanthalin.vercel.app](https://samanthalin.vercel.app/)
+on the [Elias Vent](https://github.com/agnilem/elias-vent-astro) Astro theme (MIT).
 
-The case study covers the design problem underneath the project: a language
-model that misreads someone is usually a bad autocomplete, but this system acts
-on a person's nervous system, so a wrong read is a breach of trust. The page
-walks through how the system was designed around that, from check-in to affect
-estimation to the confirm-and-correct step that gates anything from running.
+**Production is unaffected.** `main` still holds the hand-authored single-file
+site and is what `samanthalin.vercel.app` serves. This branch deploys only to a
+Vercel preview URL.
 
-The system itself is at [aurapod-ai](https://github.com/samanthalin130/aurapod-ai).
+## Status
+
+The theme is vendored unmodified, with its original motion intact: the WebGL
+cylinder carousel, Lenis smooth scroll, scroll-driven reveals and the shader
+footer. Content is still the theme's demo content. Creative direction is being
+developed separately; nothing here has been redesigned or repopulated yet.
+
+Planned: a homepage carrying the professional identity, and two case studies —
+**AuraPod AI** and **Crown Analysis** — each keeping its own visual identity on
+its project page.
 
 ## Build
 
-A single hand-authored `index.html`. No framework, no build step, no
-dependencies. Tailwind for layout, a small amount of vanilla JS for the
-interactive state band, and imagery inlined as base64 so the page is fully
-self-contained and ships as one file.
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # static output to dist/
+```
 
-That is most of the 1.3 MB: thirteen inline JPEGs rather than any framework
-weight.
+Astro 7, static output, no UI framework runtime. Every interaction is a small
+vanilla TypeScript module under `src/scripts/`.
 
-Deployed on Vercel from `main`.
+Vercel builds this branch with the settings in `vercel.json`
+(framework `astro`, output `dist/`), which override the project's dashboard
+preset for this branch only.
 
-## Files
+## Layout
 
 ```
-index.html    the entire site
+src/
+  pages/            index.astro, projects/[slug].astro, 404, robots.txt
+  layouts/          Base.astro — head, fonts, script entry
+  components/       Topbar, Icon, ScrollFade/Ring/Words
+    sections/       Hero, About, Awards, Principles, Ticker, Services,
+                    Gallery, FAQ, Contact, Footer
+  content/
+    projects/       one Markdown file per case study
+    site.json       name, role, nav, socials, section copy
+  scripts/          entry.ts loads every behaviour module
+    fx/             per-section motion
+                    carousel.ts, orbit.ts, shader.ts, reveal.ts,
+                    smooth-scroll.ts
+  styles/global.css
+public/assets/      imagery
+legacy/             previous single-file site, kept for content reference;
+                    excluded from the build
 ```
+
+## Licensing
+
+My own content and code: see `LICENSE`.
+Vendored theme: MIT, see `THIRD-PARTY-LICENSES.md`.
