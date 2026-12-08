@@ -10,7 +10,7 @@ Priority: `P0` publication-blocking · `P1` next · `P2` after that
 
 | ID | Task | Owner | Dep | Status |
 |---|---|---|---|---|
-| `R-1` | Decide repository visibility (`D-012`) and apply it | SL | — | **blocked on SL** |
+| `R-1` | Apply the approved visibility change — make the repo private (`D-012`, steps in `PRIVACY-VERIFICATION.md` §4a). Decision made; manual GitHub step outstanding | SL | — | **blocked on SL** |
 | `C-1` | Confirm official M.A. degree title; replace "(degree title to confirm)" in `src/content/site.json` | SL → CC | — | **blocked on SL** |
 | `C-2` | Supply contact email → `site.json` `email` (currently empty, so no contact path exists) | SL → CC | — | **blocked on SL** |
 | `C-3` | Supply LinkedIn URL and any other socials → `site.json` `socials` (currently `[]`) | SL → CC | — | **blocked on SL** |

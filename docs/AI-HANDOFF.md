@@ -46,14 +46,18 @@ application code, content, config, or deployment was changed.
   `TASKS`, `AI-HANDOFF`, `CHANGELOG`, `ASSET-INVENTORY`, `CONNECTING-AI-AGENTS`,
   `PRIVACY-VERIFICATION`.
 
-**Commits:** none. Awaiting Samantha's approval to commit and push (per
-`CLAUDE.md` §2). Files exist in the working tree only.
+**Commits:** `91c74ba` on `task/docs-collab-infra`, opened as **pull request #1**
+into `redesign/elias-vent`. Samantha approved the PR route; the PR is not merged
+and must not be auto-merged.
 
 ## Outstanding issues
 
-1. **Repository is still public** and `HOMEPAGE-HANDOFF.md` — an internal AI
-   handoff document — is in its public history. Nothing secret is in it, but it
-   is the category of document Samantha wants private. `R-1` / `D-012`.
+1. **Repository is still public.** Samantha approved making it private
+   (`D-012`) on 2026-12-08, but the change **has not been applied** — this
+   session's GitHub proxy refuses repository settings writes (HTTP 403), so it
+   must be done by hand in GitHub settings. Until then `HOMEPAGE-HANDOFF.md` and
+   the unfinished-design history remain publicly visible. Steps are in
+   `PRIVACY-VERIFICATION.md` §4a. `R-1`.
 2. **No contact path exists on the site.** `email` is `""` and `socials` is
    `[]`, so `D-005`'s conditional email link renders nothing. `C-2`, `C-3`.
 3. **Crown Analysis has no real imagery** — one placeholder artwork fills cover,
@@ -71,8 +75,9 @@ application code, content, config, or deployment was changed.
 
 ## Next recommended action
 
-Samantha decides `R-1` (visibility, `D-012`) and approves committing this
-documentation. Then `C-1`–`C-4` unblock everything else.
+Samantha applies the visibility change by hand (`R-1`, steps in
+`PRIVACY-VERIFICATION.md` §4a) and merges PR #1. Then `C-1`–`C-4` unblock
+everything else.
 
 ---
 
@@ -80,7 +85,7 @@ documentation. Then `C-1`–`C-4` unblock everything else.
 
 - **2026-12-08 · Claude Code** — Repository audit, build verification, secret and
   confidentiality scans, privacy-boundary canary test, documentation structure
-  established. No code changed, no commits made.
+  established; `91c74ba` opened as PR #1. No application code changed.
 - **~2026-12 · ChatGPT** — Homepage draft 01: positioning copy, education rows,
   two flagship entries, AuraPod imagery, V6 copied in, contact form replaced.
   Not built or browser-tested. See `HOMEPAGE-HANDOFF.md` (superseded by this

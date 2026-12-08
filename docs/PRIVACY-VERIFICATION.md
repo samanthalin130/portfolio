@@ -77,6 +77,29 @@ What it costs:
   curated showcase repository *after* the redesign ships — which is better
   material anyway than a half-finished redesign.
 
+### 4a. Applying it — manual steps
+
+An agent session cannot do this: GitHub repository settings writes are refused
+through the Claude Code proxy (HTTP 403). Samantha applies it by hand.
+
+1. *(Optional but recommended)* Vercel → the portfolio project → Settings, and
+   note whether preview Deployment Protection is on, and how the Git
+   integration is scoped. See §6.
+2. Merge pull request #1 first, so the documentation is in the branch.
+3. GitHub → `samanthalin130/portfolio` → **Settings** → scroll to **Danger
+   Zone** → **Change repository visibility** → **Make private** → confirm by
+   typing the repository name.
+4. Confirm `samanthalin.vercel.app` still serves, and that the latest preview
+   deployment still builds. Vercel deploys through its own GitHub App
+   installation, so visibility does not revoke it — but confirm rather than
+   assume.
+5. Re-check that the **ChatGPT Codex Connector** installation still lists
+   `portfolio`, and that the private repo appears in ChatGPT's repository
+   selector. Allow a few minutes to propagate. See `CONNECTING-AI-AGENTS.md` §1.
+
+Reversible: the same Danger Zone control makes it public again. With 0 forks,
+nothing is left detached either way.
+
 **Production is unaffected either way.** Vercel deploys through its own GitHub
 App installation; repository visibility does not revoke it, and the `main` branch
 is not touched by any of this.

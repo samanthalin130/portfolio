@@ -65,7 +65,9 @@ checkout they edit — but Astro builds only `src/pages/` and copies only
 repository, one context, no duplicated codebase, no second checkout to keep in
 sync.
 
-### D-012 · Repository visibility — `proposed`
-Recommendation: make `samanthalin130/portfolio` **private** and use it as the
-single development repository. Rationale and trade-offs in
-`PRIVACY-VERIFICATION.md` §4. **Not implemented. Awaiting Samantha's approval.**
+### D-012 · Repository visibility — `approved` 2026-12-08
+`samanthalin130/portfolio` becomes **private** and serves as the single
+development repository. Rationale and trade-offs in `PRIVACY-VERIFICATION.md` §4.
+**Approved but not yet applied** — the change requires a manual step in GitHub
+settings (`PRIVACY-VERIFICATION.md` §4a); an agent session cannot write
+repository settings. Tracked as `R-1` until applied.
