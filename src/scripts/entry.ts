@@ -19,5 +19,6 @@ import "./fx/services";
 import "./fx/gallery";
 import "./fx/faq";
 import "./fx/contact";
+import "./fx/showcase";
 import "./fx/footer";
 import "./smooth-scroll";

@@ -5,6 +5,7 @@ order: 1
 role: "Independent researcher, designer and developer"
 timeline: "Master’s thesis"
 year: "2026"
+staticPage: true
 overview: "A research-informed AI system that interprets a check-in and coordinates a personalized multisensory experience."
 challenge: "How can technology reduce the burden of choosing a response in moments of stress, while preserving human agency?"
 cover: "/assets/aurapod-cover.webp"

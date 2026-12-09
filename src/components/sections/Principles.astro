@@ -18,10 +18,11 @@ const icons: Record<string, string> = {
   </div>
   <div class="principles-cards">
     {site.principles.map((c) => (
-      <div class="pcard" data-pcard>
+      <div class="pcard" data-pcard tabindex="0" role="button" aria-label={`${c.title} — reveal image`}>
         <div class="pcard-inner">
           <div class="pcard-face pcard-front">
             <h3>{c.title}</h3>
+            <p class="pcard-desc">{c.description}</p>
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[c.icon] ?? icons.target} />
           </div>
           <div class="pcard-face pcard-back">

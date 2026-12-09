@@ -436,3 +436,66 @@ textarea.input { height: auto; min-height: 120px; padding: 16px 18px; resize: no
 a:focus-visible,button:focus-visible {outline:2px solid #e1e1e7; outline-offset:5px; }
 @media(max-width:809px){.personal-hero{padding:55px 20px 35px}.personal-hero-bottom{display:block}.personal-hero-bottom .personal-link{margin-top:15px}.work-label{padding:15px 20px}.quick-projects{margin:0 20px;gap:8px}.quick-projects a{padding:12px 8px;gap:6px;font-size:12px}.pc-cat{max-width:90%;}.about-stage{height:680px}.about-content{padding:65px 20px}.education-row{grid-template-columns:1fr;gap:8px}.exploration-list{grid-template-columns:1fr;gap:5px}.explorations{padding:60px 20px}.services-scroll{height:200vh;min-height:1100px}}
 @media(prefers-reduced-motion:reduce){.pc-root{height:auto!important;margin:0}.pc-root .pc-sticky{display:none}.pc-root .pc-fallback{display:block}.pc-fb-slide{height:60vh}.ticker-track{animation:none!important}.pc-ref-ltr{transition:none!important}.sw,.sf{opacity:1!important;filter:none!important;transform:none!important}}
+
+/* ---------- Principle cards: description on the front ---------- */
+.pcard-front { justify-content: flex-start; gap: 12px; }
+.pcard-front .pcard-desc { font-size: 15px; line-height: 1.55; color: var(--white-60); }
+.pcard-front svg { margin-top: auto; }
+.pcard { cursor: pointer; border-radius: 16px; }
+.pcard:focus-visible { outline: 2px solid #e1e1e7; outline-offset: 5px; }
+
+/* ---------- Case study: research platform button ---------- */
+.platform-btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 20px 16px 26px; border-radius: 999px; background: var(--white); color: #15151c; font-size: 16px; font-weight: 500; line-height: 1; text-decoration: none; transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+.platform-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #15151c; color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .platform-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.35); } }
+.platform-btn-sm { margin-top: 28px; padding: 13px 16px 13px 22px; font-size: 15px; }
+.platform-btn-sm .platform-btn-icon { width: 28px; height: 28px; }
+
+/* ---------- Case study: metrics, prose sections ---------- */
+.project-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 20px 72px; }
+.metric { border-top: 1px solid var(--white-20); padding-top: 16px; }
+.metric-value { font-size: 40px; line-height: 1.1; letter-spacing: -1px; color: var(--white); }
+.project-section { padding: 0 20px 72px; display: flex; flex-direction: column; gap: 20px; }
+.project-section > .body { max-width: 760px; }
+.project-section .h3 { color: var(--white); }
+
+.finding-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 8px; }
+.finding { border: 1px solid var(--white-20); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.finding .h4 { color: var(--white); }
+
+.built-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.built-item { border-top: 1px solid var(--white-20); padding: 24px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.built-item .h4 { color: var(--white); font-family: var(--font); }
+
+.limitation-list { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 0; padding-left: 20px; max-width: 760px; }
+.limitation-list li { list-style: disc; }
+.source-note { margin-top: 20px; }
+
+/* ---------- Case study: interactive desktop showcase ---------- */
+.showcase { padding: 0 20px 80px; display: flex; flex-direction: column; gap: 20px; }
+.showcase-head { display: flex; flex-direction: column; gap: 8px; }
+.showcase-head .h3 { color: var(--white); }
+.showcase-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.showcase-tab { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--white-20); background: transparent; color: var(--white-60); font-family: var(--font); font-size: 14px; line-height: 1; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.showcase-tab.is-active { background: var(--white); border-color: var(--white); color: #15151c; }
+@media (hover: hover) and (pointer: fine) { .showcase-tab:not(.is-active):hover { color: var(--white); border-color: var(--white-40); } }
+.showcase-frame { border: 1px solid var(--white-20); border-radius: 14px; overflow: hidden; background: #0b0b12; }
+.showcase-chrome { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--white-20); }
+.showcase-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--white-20); flex: none; }
+.showcase-url { margin-left: 12px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--white-60); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.showcase-stage { position: relative; }
+.showcase-panel[hidden] { display: none; }
+.showcase-panel img { display: block; width: 100%; height: auto; }
+.showcase-caption { max-width: 700px; color: var(--white-60); }
+
+@media (max-width: 1199px) { .project-metrics { grid-template-columns: repeat(2, 1fr); } .metric-value { font-size: 32px; } }
+@media (max-width: 809px) {
+  .project-metrics { grid-template-columns: repeat(2, 1fr); gap: 16px; padding-bottom: 56px; }
+  .metric-value { font-size: 28px; }
+  .project-section, .showcase { padding-bottom: 56px; }
+  .finding-grid { grid-template-columns: 1fr; }
+  .platform-btn { width: 100%; justify-content: space-between; margin-top: 24px; }
+  .showcase-url { display: none; }
+  .pcard { height: auto; min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { .platform-btn { transition: none !important; } }

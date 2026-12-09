@@ -6,21 +6,29 @@ import Footer from "../../components/sections/Footer.astro";
 import Icon from "../../components/Icon.astro";
 import { getProjects, site } from "../../lib/site";
 
+// A project flagged `staticPage` ships its own standalone build under
+// public/projects/<slug>/, so this route must not claim that URL.
 export async function getStaticPaths() {
-  const projects = await getProjects();
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, next: projects[i + 1] ?? null },
-  }));
+  const all = await getProjects();
+  const routed = all.filter((p) => !p.data.staticPage);
+  return routed.map((project) => {
+    const i = all.findIndex((p) => p.id === project.id);
+    const next = all[(i + 1) % all.length];
+    return {
+      params: { slug: project.id },
+      props: { project, next: next && next.id !== project.id ? next : null },
+    };
+  });
 }
 
 const { project, next } = Astro.props;
 const p = project.data;
 const hasBody = Boolean(project.body?.trim());
+const themeClass = project.id === "aurapod" ? "project-aura" : "project-crown";
 ---
 <Base title={`${p.title} | ${site.name}`} description={p.overview}>
   <Topbar path={`/projects/${project.id}`} />
-  <main class:list={["project-world", project.id === "aurapod" ? "project-aura" : "project-crown"]}>
+  <main class:list={["project-world", themeClass]}>
     <section class="project-hero">
       <div class="project-head">
         <p class="body">{p.category}</p>
@@ -30,14 +38,18 @@ const hasBody = Boolean(project.body?.trim());
           <div class="project-meta-col"><p class="body muted">Timeline</p><p class="body">{p.timeline}</p></div>
           <div class="project-meta-col"><p class="body muted">Completed</p><p class="body">{p.year}</p></div>
         </div>
+        {p.platformUrl && (
+          <a class="platform-btn" href={p.platformUrl} target="_blank" rel="noopener noreferrer">
+            <span>{p.platformLabel ?? "Explore Research Platform"}</span>
+            <span class="platform-btn-icon" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
+          </a>
+        )}
       </div>
       <div class="project-cover"><img src={p.cover} alt={p.coverAlt} /></div>
       <div class="project-content">
         <div class="project-col">
           <h2 class="body muted">Overview</h2>
           <p class="body">{p.overview}</p>
-          {project.id === "aurapod" ? <a class="personal-link project-cta" href="/case-studies/aurapod-v6.html">Explore interactive case study (V6 preview) ↗</a> : <a class="personal-link project-cta" href="https://crown-analysis-tawny.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Crown Analysis ↗</a>}
-          {project.id === "crown-analysis" && <p class="caption muted">Cover artwork is illustrative. Original project imagery will replace it before publication.</p>}
           {hasBody && <div class="project-md" set:html={project.rendered?.html} />}
         </div>
         <div class="project-col">
@@ -46,9 +58,107 @@ const hasBody = Boolean(project.body?.trim());
         </div>
       </div>
     </section>
+
+    {p.metrics && (
+      <section class="project-metrics container">
+        {p.metrics.map((m) => (
+          <div class="metric"><p class="metric-value">{m.value}</p><p class="caption muted">{m.label}</p></div>
+        ))}
+      </section>
+    )}
+
+    {p.sections && p.sections.map((s) => (
+      <section class="project-section container">
+        <h2 class="h3">{s.heading}</h2>
+        <p class="body">{s.body}</p>
+      </section>
+    ))}
+
+    {p.screens && p.screens.length > 0 && (
+      <section class="showcase container" data-showcase>
+        <div class="showcase-head">
+          <h2 class="h3">Inside the platform</h2>
+          <p class="body muted">Screens from the live research site. Pick one, or use the arrow keys.</p>
+        </div>
+        <div class="showcase-tabs" role="tablist" aria-label="Platform screens">
+          {p.screens.map((s, i) => (
+            <button
+              type="button" role="tab" class:list={["showcase-tab", i === 0 && "is-active"]}
+              id={`sc-tab-${i}`} aria-controls={`sc-panel-${i}`} aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1} data-tab={i} data-url={s.url} data-caption={s.caption}
+            >{s.label}</button>
+          ))}
+        </div>
+        <div class="showcase-frame">
+          <div class="showcase-chrome">
+            <span class="showcase-dot"></span><span class="showcase-dot"></span><span class="showcase-dot"></span>
+            <p class="showcase-url" data-showcase-url>{p.screens[0].url}</p>
+          </div>
+          <div class="showcase-stage">
+            {p.screens.map((s, i) => (
+              <div
+                class:list={["showcase-panel", i === 0 && "is-active"]} role="tabpanel"
+                id={`sc-panel-${i}`} aria-labelledby={`sc-tab-${i}`} data-panel={i} hidden={i !== 0}
+              >
+                <img src={s.src} alt={s.alt} width="1512" height="793" loading="lazy" decoding="async" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="body showcase-caption" data-showcase-caption>{p.screens[0].caption}</p>
+        {p.platformUrl && (
+          <a class="platform-btn platform-btn-sm" href={p.platformUrl} target="_blank" rel="noopener noreferrer">
+            <span>{p.platformLabel ?? "Explore Research Platform"}</span>
+            <span class="platform-btn-icon" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
+          </a>
+        )}
+      </section>
+    )}
+
+    {p.findings && (
+      <section class="project-section container">
+        <h2 class="h3">What I found</h2>
+        <div class="finding-grid">
+          {p.findings.map((f, i) => (
+            <div class="finding">
+              <span class="caption muted">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="h4">{f.title}</h3>
+              <p class="body muted">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {p.built && (
+      <section class="project-section container">
+        <h2 class="h3">What I built</h2>
+        <div class="built-list">
+          {p.built.map((b) => (
+            <div class="built-item">
+              <h3 class="h4">{b.name}</h3>
+              <p class="body muted">{b.body}</p>
+              {b.url && <a class="personal-link" href={b.url} target="_blank" rel="noopener noreferrer">View the source ↗</a>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {p.limitations && (
+      <section class="project-section container">
+        <h2 class="h3">Limitations</h2>
+        <ul class="limitation-list">
+          {p.limitations.map((l) => <li class="body muted">{l}</li>)}
+        </ul>
+        {p.sourceNote && <p class="caption muted source-note">{p.sourceNote}</p>}
+      </section>
+    )}
+
     <div class="project-showcase-wrap">
       <div class="project-showcase"><img src={p.showcase} alt={p.showcaseAlt} loading="lazy" /></div>
     </div>
+
     {next && (
       <section class="next-project">
         <a class="next-link" href={`/projects/${next.id}`} aria-label={`Next project: ${next.data.title}`}>
