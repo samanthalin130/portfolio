@@ -499,3 +499,5 @@ a:focus-visible,button:focus-visible {outline:2px solid #e1e1e7; outline-offset:
   .pcard { height: auto; min-height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { .platform-btn { transition: none !important; } }
+.showcase .platform-btn, .project-section .platform-btn { align-self: flex-start; }
+@media (max-width: 809px) { .showcase .platform-btn, .project-section .platform-btn { align-self: stretch; } }
