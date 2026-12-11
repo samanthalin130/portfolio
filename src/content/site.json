@@ -2,7 +2,7 @@
   "name": "Samantha Lin",
   "role": "AI · Research · Interaction Design",
   "tagline": "I explore how technology can better understand, interact with, and support the complexities of human experience.",
-  "email": "",
+  "email": "samanthalin130@gmail.com",
   "phone": {
     "label": "",
     "href": ""
@@ -36,7 +36,16 @@
       "href": "/#contact"
     }
   ],
-  "socials": [],
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/samanthalin13"
+    },
+    {
+      "label": "Résumé",
+      "href": "/samantha-lin-resume.pdf"
+    }
+  ],
   "about": {
     "statement": "Human behavior is the starting point. Technology is the medium.",
     "bio": "My background spans psychology, sociology, anthropology, and human-computer interaction. Working in behavioral therapy and residential recovery care shaped how I think about people, uncertainty, trust, and the responsibility that comes with designing technology for them. Today, I bring that perspective to AI research, product design, and emerging interfaces.",
@@ -46,7 +55,7 @@
   "awards": [
     {
       "project": "Elisava · Barcelona",
-      "award": "Master’s in Human-Computer Interaction and Artificial Intelligence (degree title to confirm)",
+      "award": "Master’s in Human-Computer Interaction and AI Design",
       "year": "Master’s",
       "cover": "",
       "alt": ""
