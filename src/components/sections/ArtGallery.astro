@@ -8,6 +8,25 @@ const works = [
   ['waves','Blue waves painted across white high-tops',1170,2080]
 ] as const
 ---
+<section class="canvas" aria-labelledby="canvas-title">
+  <div class="stage">
+    <h3 id="canvas-title" class="caption muted">03 / Art &amp; spatial design</h3>
+    <div class="intro">
+      <p class="h2">Before interfaces, there were sketchbooks, sneakers and flowers.</p>
+      <p class="body muted">The world was my canvas.</p>
+    </div>
+    <div class="flight" aria-hidden="true">
+      {works.map(([key,,width,height]) =>
+        <img src={`/assets/art/${key}560.webp`} alt="" {width} {height} loading="lazy" />)}
+    </div>
+    <div class="closing">
+      <p class="h2">It still is.</p>
+      <p class="body muted">Only now, the boundaries of that canvas are expanding with AI.</p>
+    </div>
+  </div>
+</section>
+<details class="container archive">
+<summary class="caption">View all six works</summary>
 <div class="art" role="group" aria-label="Art and spatial design">
   {works.map(([key,alt,width,height])=>
     <a href={`/assets/art/${key}1800.webp`} aria-label={`Enlarge — ${alt}`}>
@@ -23,7 +42,50 @@ const works = [
     </div>
   </dialog>
 </div>
+</details>
 <script>
+  const canvas = document.querySelector<HTMLElement>('.canvas')!
+  const stage = canvas.querySelector<HTMLElement>('.stage')!
+  const frames = Array.from(stage.querySelectorAll('img'))
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 500px)')
+  const clamp = (v:number) => Math.max(0, Math.min(1,v))
+  const fade = (v:number) => clamp(v)**2 * (3-2*clamp(v))
+  function draw(){
+    if(!motion.matches) return
+    const rect = canvas.getBoundingClientRect()
+    const p = clamp(-rect.top / Math.max(1,rect.height-stage.offsetHeight))
+    const mobile = stage.clientWidth < 760
+    const lanes = mobile
+      ? [[-1,-1],[1,1],[1,-1],[-1,1],[-1,-1],[1,1]]
+      : [[-1,-.64],[1,.56],[1,-.66],[-1,.64],[1,.04],[-1,-.12]]
+    frames.forEach((frame,i)=>{
+      const t = clamp((p+.26-i*.103)/.53)
+      const [x,y] = lanes[i]
+      const dx = x * (mobile ? 10+30*t : 24+36*t*t)
+      const dy = y * (mobile ? 22+28*t*t : 22+34*t)
+      frame.style.transform = `translate(-50%,-50%) translate3d(${dx}vw,${dy}svh,0) scale(${.24+1.4*t*t})`
+      frame.style.opacity = String(fade(t/.32)*(1-fade((t-.77)/.23)))
+    })
+    stage.style.setProperty('--start',String(1-fade((p-.57)/.14)))
+    stage.style.setProperty('--end',String(fade((p-.74)/.13)))
+    stage.style.setProperty('--line',String(fade((p-.84)/.13)))
+  }
+  function configure(){
+    canvas.classList.toggle('animate',motion.matches)
+    draw()
+  }
+  configure()
+  motion.addEventListener('change',configure)
+  let queued=false
+  function schedule(){
+    if(queued || !motion.matches)return
+    queued=true
+    requestAnimationFrame(()=>{queued=false;draw()})
+  }
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',schedule)
+  window.addEventListener('load',schedule)
+
   function setup(){
     document.querySelectorAll<HTMLElement>('.art:not([data-ready])').forEach(root=>{
       root.dataset.ready='true'
@@ -70,4 +132,69 @@ dialog img{display:block;width:90vw;height:75dvh;object-fit:contain}
 dialog div{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:12px}
 button{color:white;background:none;border:1px solid #888;border-radius:30px;min-width:46px;height:46px;padding:0 12px;cursor:pointer;font-size:16px}
 @media(max-width:760px){.art{grid-template-columns:1.2fr 1fr .92fr}}
+</style>
+
+{(import.meta.env.DEV || import.meta.env.PUBLIC_FLORAL_PREVIEW === 'true') && (
+  <aside aria-label="Floristry layout preview">
+    <p class="caption muted">Wedding floristry · Photo placeholders</p>
+    <div class="floral">
+      {['Venue overview','Arrangement','Floral detail'].map(label => (
+        <div class="frame"><span>{label}</span></div>
+      ))}
+    </div>
+  </aside>
+)}
+<style>
+  .floral {
+    display:grid;
+    grid-template-columns: 16fr 7.2fr 9fr;
+    align-items:center;
+    gap:clamp(10px,1.4vw,24px);
+    margin:1rem 0 2rem;
+  }
+  .frame {
+    display:grid;
+    place-items:center;
+    aspect-ratio:16/9;
+    border:1px dashed currentColor;
+    border-radius:4px;
+    background:linear-gradient(to top right,transparent 49.8%,currentColor 50%,transparent 50.2%),
+      linear-gradient(to bottom right,transparent 49.8%,currentColor 50%,transparent 50.2%);
+    color:color-mix(in srgb,currentColor 30%,transparent);
+  }
+  .frame:nth-child(2){aspect-ratio:4/5}
+  .frame:last-child{aspect-ratio:1}
+  .frame span{background:#242424;color:#eee;padding:.5rem .75rem;font:500 13px/1.4 system-ui;border-radius:3px}
+  @media(max-width:760px){
+    .floral{grid-template-columns:4fr 5fr}
+    .frame:first-child{grid-column:1/-1}
+    .frame span{font-size:12px;padding:.35rem}
+  }
+</style>
+<style>
+  .stage {text-align:center;display:grid;justify-items:center;gap:2rem;padding:3rem 0}
+  .stage .h2 {font-size:clamp(26px,3.7vw,64px);line-height:1.1;text-wrap:balance}
+  .stage .body {margin:1.2rem auto 0;max-width:38ch;text-wrap:balance;line-height:1.5}
+  .intro,.closing {width:min(86vw,730px)}
+  .closing .h2 {font-size:clamp(50px,7vw,112px)}
+  .flight {display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:1rem;width:min(90%,940px)}
+  .flight img {width:100%;height:auto;border-radius:6px}
+  .animate {height:245svh}
+  .animate .stage {position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0}
+  .animate h3 {position:absolute;top:6%;z-index:2}
+  .animate .flight {position:absolute;inset:0;width:100%;pointer-events:none}
+  .animate img {position:absolute;top:50%;left:50%;width:min(21vw,36svh);max-height:42svh;object-fit:contain;will-change:transform,opacity}
+  .animate .intro,.animate .closing {position:absolute;width:min(49vw,730px);z-index:1}
+  .animate .intro {opacity:var(--start,1)}
+  .animate .closing .h2 {opacity:var(--end,0)}
+  .animate .closing .body {opacity:var(--line,0)}
+  .archive {padding:0 24px 3rem;text-align:center}
+  summary {cursor:pointer;padding:1rem}
+  aside {max-width:1100px;margin:auto;padding:1rem}
+  @media(max-width:759px){
+    .animate .intro,.animate .closing {width:85vw}
+    .animate img {width:34vw;max-height:24svh}
+    .animate h3 {top:3%}
+    .stage .body {font-size:16px}
+  }
 </style>
