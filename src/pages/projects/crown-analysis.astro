@@ -110,7 +110,7 @@ const decisions = [
 <Base title="Crown Analysis | Samantha Lin" description={p.overview}>
   <Topbar path="/projects/crown-analysis" />
   <main class="crown">
-    <header class="hero" data-crown-hero>
+    <header class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Consumer EEG · Independent research</p>
@@ -123,7 +123,7 @@ const decisions = [
           </div>
         </div>
         <figure class="hero-visual">
-          <div class="hero-stage">
+          <div class="crown-hero-stage">
             <svg class="signal-trace" viewBox="0 0 580 188" aria-hidden="true">
               {/* PO4 alpha trajectory from the published five-minute meditation recording. */}
               <path class="trace-base" d="M0 156 L145 106 L290 0 L435 22 L580 73" pathLength="1" />
@@ -244,7 +244,7 @@ const decisions = [
   .shell { width:min(1190px,calc(100% - clamp(2.5rem,10vw,10rem))); margin-inline:auto; }
   .crown :focus-visible { outline:2px solid #ead9ff; outline-offset:4px; }
   .hero {
-    padding:clamp(2.9rem,5.4vw,5.2rem) 0 0;
+    padding:clamp(1.8rem,2.65vw,3.1rem) 0 0;
     overflow:hidden;
     background:radial-gradient(ellipse at 77% 41%,#241839 0%,#171127 37%,var(--crown-bg) 73%);
   }
@@ -264,8 +264,8 @@ const decisions = [
   .primary:hover { background:#eee1ff; }
   .hero-link { display:inline-flex; align-items:center; min-height:44px; color:var(--crown-accent); font-size:.82rem; text-underline-offset:.27em; }
   .hero-visual { margin:0; min-width:0; }
-  .hero-stage { position:relative; isolation:isolate; aspect-ratio:1.54; }
-  .hero-stage::after { content:""; position:absolute; z-index:-1; inset:9% 0 2% 13%; background:radial-gradient(ellipse at 52% 60%,#8664bd32,transparent 67%); }
+  .crown-hero-stage { position:relative; isolation:isolate; aspect-ratio:1.54; }
+  .crown-hero-stage::after { content:""; position:absolute; z-index:-1; inset:9% 0 2% 13%; background:radial-gradient(ellipse at 52% 60%,#8664bd32,transparent 67%); }
   .hero-monitor {
     position:absolute; inset:12% 0 auto 4%; z-index:1; padding:.5rem;
     border:1px solid #8d75ae8c; border-radius:.75rem;
@@ -300,7 +300,7 @@ const decisions = [
   .hero-visual figcaption a { color:var(--crown-muted); }
   .hero-visual figcaption a:hover { color:var(--crown-ink); }
   figcaption a,.text-link { color:var(--crown-accent); text-underline-offset:.26em; }
-  .stats { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:clamp(1.45rem,3.3vw,2.65rem) 0 0; border-block:1px solid var(--crown-line); }
+  .stats { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:clamp(1.2rem,1.8vw,1.85rem) 0 0; border-block:1px solid var(--crown-line); }
   .stats div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:.24rem; padding:clamp(.7rem,1.65vw,1.2rem) clamp(.57rem,1.6vw,1.3rem); border-inline-end:1px solid var(--crown-line); }
   .stats div:first-child { padding-inline-start:0; }
   .stats div:last-child { border-inline-end:0; }
@@ -342,7 +342,7 @@ const decisions = [
     .stats div:nth-child(2) { border-inline-end:0; }
     .stats div:nth-child(3) { padding-inline-start:0; }
     .stats div:nth-child(-n+2) { border-bottom:1px solid var(--crown-line); }
-    .hero-stage { aspect-ratio:1.6; }
+    .crown-hero-stage { aspect-ratio:1.6; }
     .hero-monitor { transform:none; left:0; }
     .hero-headset { right:0; transform:rotate(-7deg); width:48%; }
     .tool-grid { grid-template-columns:1fr; }
@@ -352,7 +352,7 @@ const decisions = [
 
 
 <script>
-  const stage = document.querySelector<HTMLElement>(".hero-stage");
+  const stage = document.querySelector<HTMLElement>(".crown-hero-stage");
   const motion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
   if (stage && motion.matches) {
