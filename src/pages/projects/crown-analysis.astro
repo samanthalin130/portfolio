@@ -225,6 +225,8 @@ const decisions = [
     font-size:clamp(.92rem,1.25vw,1.05rem);
     line-height:1.65;
   }
+  /* The footer's hidden text probe can be wider than the viewport. */
+  .crown + :global(.footer) :global(.footer-wordmark) { overflow-x:clip; }
   .shell { width:min(1190px,calc(100% - clamp(2.5rem,10vw,10rem))); margin-inline:auto; }
   .crown :focus-visible { outline:2px solid #ead9ff; outline-offset:4px; }
   .hero { padding:clamp(7rem,13vw,12rem) 0 clamp(3rem,8vw,7rem); overflow:hidden; background:radial-gradient(ellipse at 75% 37%,#37215e 0%,#1d1538 35%,#0c0a17 76%); }
