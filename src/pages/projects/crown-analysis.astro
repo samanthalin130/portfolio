@@ -1,0 +1,292 @@
+---
+import Base from "../../layouts/Base.astro";
+import Topbar from "../../components/Topbar.astro";
+import Contact from "../../components/sections/Contact.astro";
+import Footer from "../../components/sections/Footer.astro";
+import CrownExhibits from "../../components/projects/CrownExhibits.astro";
+import { getEntry } from "astro:content";
+
+const project = await getEntry("projects", "crown-analysis");
+if (!project) throw new Error("Crown Analysis project metadata is missing");
+const p = project.data;
+const research = "https://crown-analysis-tawny.vercel.app";
+const interpreter = "https://crown-debrief.vercel.app/";
+const art = "/assets/crown";
+const metrics = [
+  { value: "248,320", label: "EEG samples analyzed" },
+  { value: "219", label: "Training trials audited" },
+  { value: "8 × 256 Hz", label: "Channels × sampling rate" },
+  { value: "120", label: "Automated checks" },
+];
+const sessions = [
+  {
+    label: "01 · Meditation", title: "The meditation that peaked at minute three",
+    src: `${art}/session-01.svg`, fit: "chart" as const,
+    alt: "Line graph of alpha and theta by minute, with a peak in alpha at minute three",
+    caption: "PO4 alpha share rose from 6.1% to 29.7% by minute three before easing to 18.6%. Only two channels were usable, so the interpretation stays tentative.",
+    url: `${research}/case-study/meditation-focus-to-calm`,
+  },
+  {
+    label: "02 · Eyes closed", title: "Ten minutes with eyes closed",
+    src: `${art}/session-02.svg`, fit: "chart" as const,
+    alt: "Alpha and theta band power shares over ten minutes of an eyes-closed recording",
+    caption: "Band-power patterns shifted during the eyes-closed recording. The time series shows when that happened, while electrode quality and session context inform how to read it.",
+    url: `${research}/case-study/seagreen-donkey`,
+  },
+  {
+    label: "03 · Poor contact", title: "When contact quality dominates the recording",
+    src: `${art}/session-03.svg`, fit: "chart" as const,
+    alt: "Bar chart comparing frequency-band power shares across the headset's electrodes",
+    caption: "The third session is a quality-control example. The differences across electrodes did not support a confident interpretation of the session.",
+    url: `${research}/case-study/limegreen-horse`,
+  },
+  {
+    label: "Raw EEG", title: "The original eight-channel recording view",
+    src: `${art}/raw-eeg.jpg`,
+    alt: "Original Neurosity Console screenshot showing eight color-coded raw EEG traces",
+    caption: "The raw view shows voltage over time for each sensor. It is the starting point for checking artifacts and understanding what the later summaries compress.",
+    url: `${research}/console-decoded`,
+  },
+  {
+    label: "Band power", title: "How frequency bands change over time",
+    src: `${art}/band-power.jpg`,
+    alt: "Neurosity Console band power view with frequency bands plotted over a recording",
+    caption: "The Console offers frequency-band views alongside raw traces, so the same file can be read at different levels.",
+    url: `${research}/console-decoded`,
+  },
+  {
+    label: "Signal quality", title: "Quality by channel",
+    src: `${art}/signal-quality.jpg`,
+    alt: "Neurosity Console signal-quality screen showing channel-by-channel variability",
+    caption: "I checked channel quality before interpreting band power. An unusually loud channel can indicate a poor connection.",
+    url: `${research}/blog/09-loud-channel-bad-contact`,
+  },
+];
+const platform = [
+  {
+    label: "Research playbook", title: "Fifteen findings, documented",
+    src: "/assets/crown-ui-findings.webp",
+    alt: "Crown Analysis Findings page with its indexed research notes",
+    caption: "The field guide preserves what I learned about recording, exports, sensor fit, and interpreting vendor scores.",
+    url: `${research}/findings`,
+  },
+  {
+    label: "Console tour", title: "The vendor console, annotated in place",
+    src: "/assets/crown-ui-console.webp",
+    alt: "Console Decoded page with numbered pins over the Neurosity live interface",
+    caption: "Twelve terms, five bands, and three console screens explained against the original interface.",
+    url: `${research}/console-decoded`,
+  },
+  {
+    label: "Debrief design", title: "Start with an at-a-glance reading",
+    src: `${art}/debrief-today.svg`, fit: "diagram" as const,
+    alt: "Original Today screen blueprint for the Crown Debrief interface",
+    caption: "The Today blueprint leads with a brief reading before a researcher decides whether to go deeper.",
+    url: `${research}/crown-debrief/redesign`,
+  },
+  {
+    label: "Session view", title: "Show the timeline and its context",
+    src: `${art}/debrief-session.svg`, fit: "diagram" as const,
+    alt: "Original Session screen blueprint for the Crown Debrief interface",
+    caption: "The Session blueprint moves from the summary into time-based context and patterns worth inspecting.",
+    url: `${research}/crown-debrief/redesign`,
+  },
+  {
+    label: "Detail view", title: "Keep diagnostic detail within reach",
+    src: `${art}/debrief-detail.svg`, fit: "diagram" as const,
+    alt: "Original Detail screen blueprint for the Crown Debrief interface",
+    caption: "The Detail blueprint keeps the underlying evidence available, including the channel-level information needed to verify a reading.",
+    url: `${research}/crown-debrief/redesign`,
+  },
+];
+const decisions = [
+  { title: "Show quality first", body: "Surface poor contact, artifacts, and missing data before offering an interpretation." },
+  { title: "Keep context alongside the signal", body: "A shift in band power can locate a change in the recording. The participant’s account helps explain what was happening around it." },
+  { title: "Test the effect of feedback", body: "Compare visible and hidden dashboards in a future study to see whether watching the signal changes the experience." },
+  { title: "Use personal baselines", body: "Show within-person patterns with context about fit and session conditions. Cross-person ranking would require a validated normalization method." },
+];
+---
+<Base title="Crown Analysis | Samantha Lin" description={p.overview}>
+  <Topbar path="/projects/crown-analysis" />
+  <main class="crown">
+    <header class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Consumer EEG · Independent research</p>
+          <h1>Crown<br /><span>Analysis</span></h1>
+          <p class="lead">Making consumer EEG easier to interpret, from raw traces to a plain-language session debrief.</p>
+          <p class="role">Samantha Lin · Research, design, and development<br />Headset loaned by GFT Labs Digital Innovation Lab</p>
+          <div class="links">
+            <a class="pill primary" href="#evidence">Explore the evidence ↓</a>
+            <a class="pill" href={research}>Research platform ↗</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <div class="hero-monitor">
+            <img src={`${art}/live.webp`} width="1700" height="902" alt="Live Neurosity Console with the sensor status display and real-time signal charts" fetchpriority="high" />
+          </div>
+          <div class="hardware-card">
+            <img src={`${art}/headset.png`} width="678" height="381" alt="Matte-black Neurosity Crown headset" />
+          </div>
+          <figcaption><a href={`${research}/about`}>Neurosity Crown hardware</a><span> · </span><a href={`${research}/console-decoded`}>Live console view</a></figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="shell stats">
+      <dl aria-label="Project scale">
+        {metrics.map((metric) => <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}
+      </dl>
+    </div>
+    <nav class="shell jump" aria-label="On this page">
+      <a href="#pivot">The pivot</a><a href="#evidence">EEG evidence</a><a href="#tools">Tools and playbook</a><a href="#implications">Design implications</a>
+    </nav>
+
+    <section class="shell block" id="pivot" aria-labelledby="pivot-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Research question</p><h2 id="pivot-title">Could the Crown distinguish imagined movements?</h2></div>
+        <p>I audited 219 training trials and found that the vendor console did not expose individual trials for inspection. I shifted the project to a question I could investigate from recordings I owned: what can you reliably read from this headset?</p>
+      </div>
+      <div class="pivot-grid">
+        <figure class="sensor-card">
+          <img src={`${art}/sensors.svg`} alt="Top-down Crown sensor map with eight data sensors, T7 and T8 references, and no midline contact" loading="lazy" />
+          <figcaption><a href={`${research}/about`}>Original Crown sensor map ↗</a></figcaption>
+        </figure>
+        <div class="steps">
+          <article>
+            <p class="eyebrow">01 / Hardware</p>
+            <h3>Map the coverage</h3>
+            <p>Eight channels constrain what the headset can observe. I mapped sensor placement against the imagined movements I wanted to investigate.</p>
+          </article>
+          <article>
+            <p class="eyebrow">02 / Method</p>
+            <h3>Keep the recording</h3>
+            <p>I examined exported recordings, audited signal quality, and built checks around parsing and analysis so the figures could be traced back to the data.</p>
+          </article>
+          <a class="text-link" href={`${research}/case-study/training-log`}>Read the training log ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence-band" id="evidence" aria-labelledby="evidence-title">
+      <div class="shell block">
+        <div class="section-heading">
+          <div><p class="eyebrow">EEG evidence</p><h2 id="evidence-title">Three sessions, three different readings.</h2></div>
+          <p>Electrode fit, settling, and movement changed what I could say about each session. Explore the original charts and compare them with the vendor’s raw EEG, band power, and quality views.</p>
+        </div>
+        <CrownExhibits id="signal" title="EEG evidence" exhibits={sessions} />
+      </div>
+    </section>
+
+    <section class="shell block" id="tools" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Research into tools</p><h2 id="tools-title">Read the recording, then check the evidence.</h2></div>
+        <p>I built a CSV logger, a browser-based session interpreter, and a guide that cites its research notes. The playbook and original Debrief blueprints show how the project went from an export to a decision someone could audit.</p>
+      </div>
+      <CrownExhibits id="platform" title="Research platform" exhibits={platform} />
+      <div class="tool-grid">
+        <article><h3>Focus Logger</h3><p>Record a headset session to a CSV you control.</p><a class="text-link" href="https://github.com/samanthalin130/crown-focus-logger">View the code ↗</a></article>
+        <article><h3>Crown Debrief</h3><p>Read band power and signal quality in the browser. A recording stays on the device.</p><a class="text-link" href={interpreter}>Open the live interpreter ↗</a></article>
+        <article><h3>Adaptive Guide</h3><p>Try a preset question in the interpreter. The guide searches the project notes and names the source it used.</p><a class="text-link" href={`${research}/what-i-built`}>See how it works ↗</a></article>
+      </div>
+    </section>
+
+    <section class="implications-band" id="implications" aria-labelledby="implications-title">
+      <div class="shell block">
+        <div class="section-heading">
+          <div><p class="eyebrow">Design implications</p><h2 id="implications-title">Make uncertainty visible.</h2></div>
+          <p>These decisions are grounded in the recording and audit work. Evaluating them in a live adaptive interface remains an open research question.</p>
+        </div>
+        <div class="decision-grid">
+          {decisions.map((decision) => <article><h3>{decision.title}</h3><p>{decision.body}</p></article>)}
+        </div>
+        <aside class="limits">
+          <h3>What the evidence supports</h3>
+          <p>The project documents a way to inspect and interpret recordings from one consumer EEG headset. Movement classification, cross-person generalization, and clinical interpretation remain outside the scope of the evidence.</p>
+          <a class="text-link" href={`${research}/case-study`}>Read the complete research case study ↗</a>
+        </aside>
+      </div>
+    </section>
+    <div class="shell next"><a class="pill" href="/projects/aurapod">Next project · AuraPod AI ↗</a></div>
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .crown {
+    --crown-bg:#0c0a17;
+    --crown-ink:#f8f3ff;
+    --crown-muted:#c1b7d2;
+    --crown-line:#4b3e62;
+    --crown-accent:#d8c1ff;
+    background:var(--crown-bg);
+    color:var(--crown-ink);
+    font-size:clamp(.92rem,1.25vw,1.05rem);
+    line-height:1.65;
+  }
+  .shell { width:min(1190px,calc(100% - clamp(2.5rem,10vw,10rem))); margin-inline:auto; }
+  .crown :focus-visible { outline:2px solid #ead9ff; outline-offset:4px; }
+  .hero { padding:clamp(7rem,13vw,12rem) 0 clamp(3rem,8vw,7rem); overflow:hidden; background:radial-gradient(ellipse at 75% 37%,#37215e 0%,#1d1538 35%,#0c0a17 76%); }
+  .hero-grid { display:grid; grid-template-columns: .94fr 1.15fr; align-items:center; gap:clamp(2rem,5vw,5rem); }
+  .hero-copy { position:relative; z-index:1; }
+  .eyebrow { color:var(--crown-accent); font: .72rem/1.5 ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase; }
+  h1,h2,h3,p { margin:0; }
+  h1 { font-size:clamp(4.1rem,8.2vw,8.6rem); font-weight:600; letter-spacing:-.105em; line-height:.88; margin:1rem 0 1.55rem; }
+  h1 span { color:#c4a6ff; }
+  .lead { font-size:clamp(1rem,1.8vw,1.36rem); line-height:1.5; max-width:31ch; }
+  .role { margin-top:1.35rem; color:var(--crown-muted); font-size:.82rem; }
+  .links { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.7rem; }
+  .pill { display:inline-flex; align-items:center; min-height:44px; padding:.55rem 1rem; border:1px solid #7960a6; border-radius:999px; color:#f5eaff; text-decoration:none; font-size:.82rem; font-weight:600; }
+  .pill:hover { background:#231833; }
+  .primary { color:#1a1129; background:#d8c1ff; border-color:#d8c1ff; }
+  .primary:hover { background:#eee1ff; }
+  .hero-visual { margin:0; position:relative; min-width:0; padding-bottom:clamp(4.1rem,9vw,7.6rem); }
+  .hero-monitor { border:1px solid #9a77d4a0; border-radius:clamp(.6rem,2vw,1.3rem); padding:clamp(.3rem,.7vw,.65rem); background:linear-gradient(155deg,#2e234a,#0f0b1d); box-shadow:0 34px 70px #020106c0, inset 0 1px #fff3; transform:perspective(1200px) rotateY(-8deg) rotateX(3deg); }
+  .hero-monitor img { display:block; width:100%; height:auto; border-radius:.55rem; }
+  .hardware-card { position:absolute; right:clamp(-1rem,1vw,1rem); bottom:2.4rem; width:43%; padding:.32rem; border:1px solid #a685d8ad; border-radius:.75rem; background:#19122a; box-shadow:0 20px 40px #04020dbd; transform:rotate(4deg); }
+  .hardware-card img { display:block; width:100%; height:auto; border-radius:.45rem; }
+  .hero-visual figcaption { position:absolute; bottom:0; right:0; font-size:.72rem; color:var(--crown-muted); }
+  figcaption a,.text-link { color:var(--crown-accent); text-underline-offset:.26em; }
+  .stats { position:relative; margin-top:-1.25rem; }
+  .stats dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; border:1px solid var(--crown-line); border-radius:1rem; background:linear-gradient(155deg,#211831,#100d1d 67%); overflow:hidden; }
+  .stats dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:.42rem; padding:clamp(.8rem,2.4vw,1.6rem); border-inline-end:1px solid var(--crown-line); }
+  .stats dl div:last-child { border-inline-end:0; }
+  .stats dt { color:var(--crown-muted); font-size:.78rem; line-height:1.35; }
+  .stats dd { margin:0; font-size:clamp(1.3rem,3.4vw,3.55rem); line-height:1.1; font-weight:600; letter-spacing:-.07em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .jump { display:flex; flex-wrap:wrap; gap:.55rem 1.5rem; padding:1.25rem 0; border-bottom:1px solid var(--crown-line); }
+  .jump a { display:inline-flex; align-items:center; min-height:2.1rem; color:var(--crown-muted); font-size:.82rem; text-decoration:none; }
+  .jump a:hover { color:var(--crown-accent); text-decoration:underline; text-underline-offset:.25em; }
+  .block { padding-block:clamp(3.75rem,9vw,8.5rem); scroll-margin-top:5rem; }
+  .section-heading { display:grid; grid-template-columns:1.2fr .85fr; align-items:end; gap:1.3rem clamp(1.75rem,7vw,6rem); margin-bottom:clamp(1.85rem,4.5vw,3.5rem); }
+  h2 { font-size:clamp(2rem,4.75vw,4.35rem); font-weight:600; letter-spacing:-.075em; line-height:1.06; max-width:15ch; margin-top:.6rem; }
+  h3 { font-size:clamp(1.03rem,2.2vw,1.35rem); letter-spacing:-.035em; font-weight:600; line-height:1.25; }
+  .section-heading > p, .steps article > p:last-child, .tool-grid p,.decision-grid p,.limits p { color:var(--crown-muted); max-width:59ch; }
+  .pivot-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1.5rem,5vw,4rem); align-items:center; }
+  .sensor-card { margin:0; padding:clamp(1rem,4vw,2rem); border:1px solid var(--crown-line); border-radius:1rem; background:radial-gradient(ellipse at 55% 35%,#271b40,#141022 76%); }
+  .sensor-card img { display:block; width:100%; height:clamp(235px,37vw,365px); object-fit:contain; }
+  .sensor-card figcaption { margin-top:1rem; font-size:.8rem; }
+  .steps article { border-top:1px solid var(--crown-line); padding:1.2rem 0; }
+  .steps h3 { margin:.32rem 0 .45rem; }
+  .text-link { display:inline-block; font-size:.86rem; }
+  .evidence-band,.implications-band { scroll-margin-top:5rem; border-block:1px solid var(--crown-line); background:linear-gradient(145deg,#171129,#0e0b1b 75%); }
+  .tool-grid,.decision-grid { display:grid; gap:.85rem; margin-top:1.25rem; }
+  .tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .decision-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .tool-grid article,.decision-grid article,.limits { border:1px solid var(--crown-line); background:#171225; border-radius:.9rem; padding:clamp(1rem,2.3vw,1.65rem); }
+  .tool-grid p,.decision-grid p,.limits p { margin:.55rem 0 .65rem; }
+  .limits { margin-top:1.25rem; border-inline-start:3px solid #b091ec; }
+  .next { padding:2rem 0; display:flex; justify-content:flex-end; }
+  @media (max-width:1000px) { .decision-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:760px) {
+    .hero-grid,.section-heading,.pivot-grid { grid-template-columns:1fr; }
+    .hero { padding-top:6.5rem; }
+    .hero-grid { gap:2.3rem; }
+    h1 { font-size:clamp(3.85rem,13vw,6rem); }
+    .stats dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stats dl div:nth-child(2) { border-inline-end:0; }
+    .stats dl div:nth-child(-n+2) { border-bottom:1px solid var(--crown-line); }
+    .tool-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:470px) { .decision-grid { grid-template-columns:1fr; } .hero-monitor,.hardware-card { transform:none; } }
+</style>

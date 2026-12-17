@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420"
+     role="img" aria-label="A live trace above eight electrode tiles, under a quiet link">
+  <rect x="1" y="1" width="598" height="418" rx="14" fill="#0B0C17" stroke="#202128" stroke-width="2"/>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="52" width="480" height="316" rx="14" stroke="#202128"/>
+    <path d="M60 108 H540" stroke="#202128"/>
+    <text x="88" y="88" text-anchor="start" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">DETAIL</text>
+    <path d="M96,176 L104,161 L112,151 L120,148 L128,150 L136,156 L144,161 L152,163 L160,163 L168,164 L176,169 L184,179 L192,192 L200,203 L208,210 L216,209 L224,202 L232,190 L240,179 L248,172 L256,169 L264,168 L272,166 L280,161 L288,154 L296,147 L304,145 L312,150 L320,162 L328,177 L336,190 L344,199 L352,201 L360,198 L368,194 L376,192 L384,192 L392,193 L400,191 L408,185 L416,173 L424,159 L432,147 L440,142 L448,144 L456,152 L464,163 L472,171 L480,177" stroke="#19CDD0" stroke-opacity=".8" stroke-width="2"/>
+    <rect x="96" y="228" width="38" height="38" rx="7" fill="#F56E89" fill-opacity=".55" stroke="none"/>
+    <rect x="146" y="228" width="38" height="38" rx="7" fill="#FF9650" fill-opacity=".55" stroke="none"/>
+    <rect x="196" y="228" width="38" height="38" rx="7" fill="#F0C537" fill-opacity=".55" stroke="none"/>
+    <rect x="246" y="228" width="38" height="38" rx="7" fill="#72CE67" fill-opacity=".55" stroke="none"/>
+    <rect x="296" y="228" width="38" height="38" rx="7" fill="#19CDD0" fill-opacity=".55" stroke="none"/>
+    <rect x="346" y="228" width="38" height="38" rx="7" fill="#4EAAFF" fill-opacity=".55" stroke="none"/>
+    <rect x="396" y="228" width="38" height="38" rx="7" fill="#A47BFF" fill-opacity=".55" stroke="none"/>
+    <rect x="446" y="228" width="38" height="38" rx="7" fill="#E26CD5" fill-opacity=".55" stroke="none"/>
+    <path d="M96 316 H240" stroke="#817E84" stroke-opacity=".5"/>
+    <text x="96" y="306" text-anchor="start" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">REACHED BY A QUIET LINK</text>
+  </g>
+</svg>

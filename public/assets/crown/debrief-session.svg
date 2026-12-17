@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420"
+     role="img" aria-label="A recording drawn as a ribbon of named states with a gap for missing signal">
+  <rect x="1" y="1" width="598" height="418" rx="14" fill="#0B0C17" stroke="#202128" stroke-width="2"/>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="52" width="480" height="316" rx="14" stroke="#202128"/>
+    <path d="M60 108 H540" stroke="#202128"/>
+    <text x="88" y="88" text-anchor="start" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">SESSION</text>
+    <rect x="96" y="160" width="68" height="70" rx="8" fill="#937AFF" fill-opacity="0.3" stroke="none"/>
+    <rect x="168" y="160" width="48" height="70" rx="8" fill="#A0F8FD" fill-opacity="0.75" stroke="none"/>
+    <rect x="220" y="160" width="40" height="70" rx="8" fill="#937AFF" fill-opacity="0.18" stroke="none"/>
+    <rect x="264" y="160" width="92" height="70" rx="8" fill="#A0F8FD" fill-opacity="0.5" stroke="none"/>
+    <rect x="360" y="160" width="56" height="70" rx="8" fill="#937AFF" fill-opacity="0.35" stroke="none"/>
+    <rect x="420" y="160" width="60" height="70" rx="8" fill="none" stroke="#817E84" stroke-opacity=".45" stroke-dasharray="6 6"/>
+    <path d="M96 260 H480" stroke="#202128"/>
+    <text x="96" y="292" text-anchor="start" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">STATES OVER TIME</text>
+    <text x="480" y="292" text-anchor="end" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">NO SIGNAL</text>
+  </g>
+</svg>

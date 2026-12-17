@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img" aria-label="Top-down map of the head showing eight data sensors, two reference-only sensors at T7 and T8, and a dashed midline with no sensor.">
+  <circle cx="150" cy="172" r="122" fill="none" stroke="#AEB4C6" stroke-width="1.5" opacity=".35"/>
+  <polygon points="137,52 150,26 163,52" fill="none" stroke="#AEB4C6" stroke-width="1.5" opacity=".35"/>
+  <line x1="150" y1="50" x2="150" y2="294" stroke="#E13178" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="150" y="314" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#E13178">no sensor down the middle</text>
+  <text x="150" y="20" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1.3" fill="#AEB4C6" opacity=".55">FRONT</text>
+  <circle cx="34" cy="172" r="14" fill="none" stroke="#AEB4C6" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+  <text x="34" y="176" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#AEB4C6" opacity=".7">T7</text>
+  <circle cx="266" cy="172" r="14" fill="none" stroke="#AEB4C6" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+  <text x="266" y="176" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#AEB4C6" opacity=".7">T8</text>
+  <circle cx="100" cy="98" r="16" fill="#F0C537"/><circle cx="200" cy="98" r="16" fill="#4EAAFF"/>
+  <text x="100" y="102" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0B0C17">F5</text>
+  <text x="200" y="102" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0B0C17">F6</text>
+  <circle cx="90" cy="168" r="16" fill="#FF9650"/><circle cx="210" cy="168" r="16" fill="#A47BFF"/>
+  <text x="90" y="172" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0B0C17">C3</text>
+  <text x="210" y="172" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0B0C17">C4</text>
+  <circle cx="100" cy="220" r="17" fill="#F56E89"/><circle cx="200" cy="220" r="17" fill="#E26CD5"/>
+  <text x="100" y="224" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0B0C17">CP3</text>
+  <text x="200" y="224" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0B0C17">CP4</text>
+  <circle cx="122" cy="272" r="17" fill="#72CE67"/><circle cx="178" cy="272" r="17" fill="#19CDD0"/>
+  <text x="122" y="276" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0B0C17">PO3</text>
+  <text x="178" y="276" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#0B0C17">PO4</text>
+</svg>

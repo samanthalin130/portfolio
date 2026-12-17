@@ -10,7 +10,7 @@ import { getProjects, site } from "../../lib/site";
 // public/projects/<slug>/, so this route must not claim that URL.
 export async function getStaticPaths() {
   const all = await getProjects();
-  const routed = all.filter((p) => !p.data.staticPage);
+  const routed = all.filter((p) => !p.data.staticPage && p.id !== "crown-analysis");
   return routed.map((project) => {
     const i = all.findIndex((p) => p.id === project.id);
     const next = all[(i + 1) % all.length];

@@ -1,0 +1,84 @@
+---
+interface Exhibit {
+  label: string;
+  title: string;
+  src: string;
+  alt: string;
+  caption: string;
+  url: string;
+  fit?: "chart" | "diagram";
+}
+
+interface Props {
+  id: string;
+  title: string;
+  exhibits: Exhibit[];
+}
+
+const { id, title, exhibits } = Astro.props;
+---
+<div class="exhibits" data-showcase>
+  <div class="controls">
+    <div class="showcase-tabs" role="tablist" aria-label={title}>
+      {exhibits.map((exhibit, i) => (
+        <button type="button" role="tab" class:list={["showcase-tab", i === 0 && "is-active"]}
+          id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`}
+          aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={i}>
+          {exhibit.label}
+        </button>
+      ))}
+    </div>
+    <div class="arrows" data-showcase-arrows hidden>
+      <button type="button" aria-label={`Previous ${title.toLowerCase()} exhibit`} data-showcase-prev>←</button>
+      <button type="button" aria-label={`Next ${title.toLowerCase()} exhibit`} data-showcase-next>→</button>
+    </div>
+  </div>
+  <div class="exhibit-frame">
+    <div class="frame-top" aria-hidden="true">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span>{title}</span>
+    </div>
+    {exhibits.map((exhibit, i) => (
+      <figure class:list={["showcase-panel", "exhibit", i === 0 && "is-active"]} role="tabpanel"
+        id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} data-panel={i} hidden={i !== 0}>
+        <div class:list={["exhibit-image", exhibit.fit]}>
+          <img src={exhibit.src} alt={exhibit.alt} loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <div>
+            <h3>{exhibit.title}</h3>
+            <p>{exhibit.caption}</p>
+          </div>
+          <a href={exhibit.url}>Open original <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<style>
+  .controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.85rem; margin-bottom:1rem; }
+  .showcase-tabs { gap:.45rem; }
+  .showcase-tab { min-height:44px; color:var(--crown-muted); border-color:var(--crown-line); line-height:1.2; }
+  .showcase-tab.is-active { background:#ded7ff; color:#1b1431; border-color:#ded7ff; }
+  .arrows { display:flex; gap:.5rem; }
+  .arrows[hidden] { display:none; }
+  .arrows button { width:44px; height:44px; border-radius:50%; border:1px solid var(--crown-line); color:var(--crown-ink); background:#18142b; cursor:pointer; font:inherit; }
+  .arrows button:hover { background:#2a2147; }
+  .exhibit-frame { overflow:hidden; border-radius:20px; border:1px solid #745b9b80; background:#100f20; box-shadow:0 26px 80px #030209a0, inset 0 1px #ffffff16; }
+  .frame-top { display:flex; align-items:center; gap:1rem; padding:.85rem 1.2rem; background:#1b1630; border-bottom:1px solid var(--crown-line); color:var(--crown-muted); font: .68rem/1.25 ui-monospace, monospace; text-transform:uppercase; letter-spacing:.13em; }
+  .lights { display:flex; gap:.3rem; }
+  .lights i { width:7px; height:7px; border-radius:50%; background:#a587c9; }
+  .lights i:nth-child(2) { opacity:.7; }
+  .lights i:nth-child(3) { opacity:.5; }
+  .exhibit { margin:0; }
+  .exhibit-image { display:grid; place-items:center; background:radial-gradient(ellipse at 45% 5%,#252041,#0c0b19 75%); min-width:0; }
+  .exhibit-image img { width:100%; height:auto; max-height:620px; aspect-ratio: 1.9; object-fit:contain; }
+  .exhibit-image.chart img { aspect-ratio: 2.7; }
+  .exhibit-image.diagram img { aspect-ratio: 1.95; padding:clamp(.5rem,3vw,2rem); }
+  figcaption { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem 2rem; padding:clamp(1rem,3vw,1.7rem); border-top:1px solid var(--crown-line); }
+  h3 { color:var(--crown-ink); font-size:clamp(1rem,2.4vw,1.3rem); margin:0 0 .4rem; line-height:1.3; }
+  p { color:var(--crown-muted); max-width:65ch; margin:0; }
+  a { color:var(--crown-accent); white-space:nowrap; text-underline-offset:.25em; }
+  @media (max-width:600px) { figcaption { flex-direction:column; } .exhibit-frame { border-radius:14px; } }
+</style>

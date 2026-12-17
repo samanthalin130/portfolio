@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420"
+     role="img" aria-label="A single figure on an otherwise empty screen">
+  <rect x="1" y="1" width="598" height="418" rx="14" fill="#0B0C17" stroke="#202128" stroke-width="2"/>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="52" width="480" height="316" rx="14" stroke="#202128"/>
+    <path d="M60 108 H540" stroke="#202128"/>
+    <text x="88" y="88" text-anchor="start" fill="#817E84" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="0.08em">TODAY</text>
+    <rect x="150" y="150" width="300" height="118" rx="12" fill="#A0F8FD" fill-opacity=".1" stroke="#A0F8FD" stroke-opacity=".55"/>
+    <text x="300" y="222" text-anchor="middle" fill="#A0F8FD" stroke="none" font-family="JetBrains Mono, ui-monospace, monospace" font-size="30" font-weight="500" letter-spacing="0.08em">DEEP WORK</text>
+    <path d="M150 300 H450" stroke="#202128"/>
+    <path d="M150 300 H318" stroke="#A0F8FD" stroke-width="4"/>
+  </g>
+</svg>
