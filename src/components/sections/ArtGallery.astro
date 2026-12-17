@@ -1,0 +1,73 @@
+---
+const works = [
+  ['city','A floating city drawn across two sketchbook pages',1656,1518],
+  ['studio','Painting a cityscape at an easel',1120,1380],
+  ['roses','Red roses painted inside black swooshes on white sneakers',3024,4032],
+  ['piano','A grand piano filled with miniature buildings',1978,1774],
+  ['mushrooms','Tiny houses nestled among towering mushrooms',1718,1468],
+  ['waves','Blue waves painted across white high-tops',1170,2080]
+] as const
+---
+<div class="art" role="group" aria-label="Art and spatial design">
+  {works.map(([key,alt,width,height])=>
+    <a href={`/assets/art/${key}1800.webp`} aria-label={`Enlarge — ${alt}`}>
+      <img src={`/assets/art/${key}560.webp`} {alt} {width} {height} loading="lazy"/>
+    </a>)}
+  <dialog aria-label="Artwork viewer">
+    <img alt="" />
+    <div>
+      <button aria-label="Previous artwork">←</button>
+      <span aria-live="polite"></span>
+      <button aria-label="Next artwork">→</button>
+      <button aria-label="Close viewer">Close</button>
+    </div>
+  </dialog>
+</div>
+<script>
+  function setup(){
+    document.querySelectorAll<HTMLElement>('.art:not([data-ready])').forEach(root=>{
+      root.dataset.ready='true'
+      const links=Array.from(root.querySelectorAll('a'))
+      const viewer=root.querySelector('dialog')!
+      const image=viewer.querySelector('img')!
+      const [prev,next,close]=viewer.querySelectorAll('button')
+      let current=0
+      function show(i:number){
+        current=(i+links.length)%links.length
+        image.src=links[current].href
+        image.alt=links[current].querySelector('img')!.alt
+        viewer.querySelector('span')!.textContent=(current+1)+' / '+links.length
+      }
+      links.forEach((link,i)=>link.onclick=e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+        e.preventDefault()
+        show(i)
+        viewer.showModal()
+      })
+      prev.onclick=()=>show(current-1)
+      next.onclick=()=>show(current+1)
+      close.onclick=()=>viewer.close()
+      viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+      viewer.onkeydown=e=>{
+        if(e.key==='ArrowLeft')show(current-1)
+        if(e.key==='ArrowRight')show(current+1)
+      }
+    })
+  }
+  setup()
+  document.addEventListener('astro:page-load',setup)
+</script>
+<style>
+.art{display:grid;grid-template-columns:1.35fr 1fr .92fr 1.12fr 1.25fr .8fr;align-items:center;gap:clamp(10px,1.4vw,24px);margin:2rem 0}
+.art a{display:block;cursor:zoom-in;transition:transform .3s ease}
+.art a:nth-child(3n+1){align-self:start}
+.art a:nth-child(3n+2){align-self:end}
+.art a img{display:block;width:100%;height:auto;border-radius:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.art a:hover{transform:translateY(-6px)}}
+dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;color:white}
+dialog::backdrop{background:#10100ff5}
+dialog img{display:block;width:90vw;height:75dvh;object-fit:contain}
+dialog div{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:12px}
+button{color:white;background:none;border:1px solid #888;border-radius:30px;min-width:46px;height:46px;padding:0 12px;cursor:pointer;font-size:16px}
+@media(max-width:760px){.art{grid-template-columns:1.2fr 1fr .92fr}}
+</style>
