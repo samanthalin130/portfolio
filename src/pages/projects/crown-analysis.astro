@@ -13,11 +13,12 @@ const research = "https://crown-analysis-tawny.vercel.app";
 const interpreter = "https://crown-debrief.vercel.app/";
 const art = "/assets/crown";
 const metrics = [
-  { value: "248,320", label: "EEG samples analyzed" },
-  { value: "219", label: "Training trials audited" },
-  { value: "8 × 256 Hz", label: "Channels × sampling rate" },
-  { value: "120", label: "Automated checks" },
+  { value: "248,320", label: "EEG samples analyzed", url: `${research}/case-study` },
+  { value: "219", label: "Training trials audited", url: `${research}/case-study/training-log` },
+  { value: "15", label: "Research pages published", url: `${research}/findings` },
+  { value: "2", label: "Tools with public code", url: `${research}/what-i-built` },
 ];
+const signalReader = `${research}/case-study/meditation-focus-to-calm#per-minute`;
 const sessions = [
   {
     label: "01 · Meditation", title: "The meditation that peaked at minute three",
@@ -114,30 +115,43 @@ const decisions = [
         <div class="hero-copy">
           <p class="eyebrow">Consumer EEG · Independent research</p>
           <h1>Crown<br /><span>Analysis</span></h1>
-          <p class="lead">Making consumer EEG easier to interpret, from raw traces to a plain-language session debrief.</p>
-          <p class="role">Samantha Lin · Research, design, and development<br />Headset loaned by GFT Labs Digital Innovation Lab</p>
+          <p class="lead">From raw EEG to a recording you can actually read.</p>
+          <p class="role"><strong>Samantha Lin · Research, design &amp; development</strong><br />I audited the training logs, built the analysis tools, and designed the Signal Reader to show the evidence behind each interpretation.</p>
           <div class="links">
             <a class="pill primary" href="#evidence">Explore the evidence ↓</a>
-            <a class="pill" href={research}>Research platform ↗</a>
+            <a class="hero-link" href={research}>Research platform ↗</a>
           </div>
         </div>
         <figure class="hero-visual">
-          <div class="hero-monitor">
-            <img src={`${art}/live.webp`} width="1700" height="902" alt="Live Neurosity Console with the sensor status display and real-time signal charts" fetchpriority="high" />
+          <div class="crown-hero-stage">
+            <svg class="signal-trace" viewBox="0 0 580 188" aria-hidden="true">
+              {/* PO4 alpha trajectory from the published five-minute meditation recording. */}
+              <path class="trace-base" d="M0 156 L145 106 L290 0 L435 22 L580 73" pathLength="1" />
+              <path class="trace-pulse" d="M0 156 L145 106 L290 0 L435 22 L580 73" pathLength="1" />
+            </svg>
+            <div class="hero-monitor">
+              <a class="monitor-title" href={signalReader}>Crown Signal Reader <span>By Samantha Lin ↗</span></a>
+              <img src={`${art}/signal-reader-meditation.jpg`} width="920" height="369" alt="The original Crown Signal Reader showing measured alpha and theta across a five-minute meditation recording" fetchpriority="high" />
+            </div>
+            <svg class="hero-headset" viewBox="25 22 501 292" role="img" aria-label="Black Neurosity Crown EEG headset">
+              <defs>
+                <clipPath id="crown-headset-silhouette">
+                  <path d="M101 53 L136 58 L202 101 L219 106 L204 88 C190 78 185 68 193 57 C200 41 217 35 242 33 C325 23 420 42 466 79 C501 106 518 144 514 180 C511 221 485 260 446 286 C420 304 394 310 356 303 C288 291 212 256 158 231 C101 205 55 180 34 157 C45 121 71 81 101 53 Z M218 89 C264 71 346 83 387 108 C417 126 429 151 424 175 C421 194 412 207 392 211 C360 218 332 201 300 183 C274 167 241 139 214 117 L204 108 Z" clip-rule="evenodd" />
+                </clipPath>
+              </defs>
+              <image href={`${art}/neurosity-press-crown.png`} width="550" height="349.5" clip-path="url(#crown-headset-silhouette)" />
+            </svg>
           </div>
-          <div class="hardware-card">
-            <img src={`${art}/headset.png`} width="678" height="381" alt="Matte-black Neurosity Crown headset" />
-          </div>
-          <figcaption><a href={`${research}/about`}>Neurosity Crown hardware</a><span> · </span><a href={`${research}/console-decoded`}>Live console view</a></figcaption>
+          <figcaption><a href={signalReader}>Signal Reader · Meditation recording</a><a href="https://neurosity.co/press">Headset image · Neurosity</a></figcaption>
         </figure>
+        <dl class="stats" aria-label="Project scale">
+          {metrics.map((metric) => (
+            <div><dt>{metric.label}</dt><dd><a href={metric.url} aria-label={`${metric.value} ${metric.label.toLowerCase()}. View source.`}>{metric.value}</a></dd></div>
+          ))}
+        </dl>
       </div>
     </header>
 
-    <div class="shell stats">
-      <dl aria-label="Project scale">
-        {metrics.map((metric) => <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}
-      </dl>
-    </div>
     <nav class="shell jump" aria-label="On this page">
       <a href="#pivot">The pivot</a><a href="#evidence">EEG evidence</a><a href="#tools">Tools and playbook</a><a href="#implications">Design implications</a>
     </nav>
@@ -229,33 +243,71 @@ const decisions = [
   .crown + :global(.footer) :global(.footer-wordmark) { overflow-x:clip; }
   .shell { width:min(1190px,calc(100% - clamp(2.5rem,10vw,10rem))); margin-inline:auto; }
   .crown :focus-visible { outline:2px solid #ead9ff; outline-offset:4px; }
-  .hero { padding:clamp(7rem,13vw,12rem) 0 clamp(3rem,8vw,7rem); overflow:hidden; background:radial-gradient(ellipse at 75% 37%,#37215e 0%,#1d1538 35%,#0c0a17 76%); }
-  .hero-grid { display:grid; grid-template-columns: .94fr 1.15fr; align-items:center; gap:clamp(2rem,5vw,5rem); }
+  .hero {
+    padding:clamp(1.8rem,2.65vw,3.1rem) 0 0;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 77% 41%,#241839 0%,#171127 37%,var(--crown-bg) 73%);
+  }
+  .hero-grid { display:grid; grid-template-columns:.86fr 1.14fr; align-items:center; column-gap:clamp(1.4rem,3.4vw,3.6rem); }
   .hero-copy { position:relative; z-index:1; }
-  .eyebrow { color:var(--crown-accent); font: .72rem/1.5 ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase; }
+  .eyebrow { color:var(--crown-accent); font:.72rem/1.5 ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; }
   h1,h2,h3,p { margin:0; }
-  h1 { font-size:clamp(4.1rem,8.2vw,8.6rem); font-weight:600; letter-spacing:-.105em; line-height:.88; margin:1rem 0 1.55rem; }
+  h1 { font-size:clamp(4.1rem,8vw,8.1rem); font-weight:600; letter-spacing:-.105em; line-height:.88; margin:.8rem 0 1.15rem; }
   h1 span { color:#c4a6ff; }
-  .lead { font-size:clamp(1rem,1.8vw,1.36rem); line-height:1.5; max-width:31ch; }
-  .role { margin-top:1.35rem; color:var(--crown-muted); font-size:.82rem; }
-  .links { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.7rem; }
+  .lead { font-size:clamp(1rem,1.75vw,1.37rem); line-height:1.45; max-width:32ch; }
+  .role { margin-top:1.1rem; color:var(--crown-muted); font-size:clamp(.8rem,1.1vw,.92rem); max-width:45ch; }
+  .role strong { color:var(--crown-ink); font-weight:600; }
+  .links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.05rem; margin-top:1.15rem; }
   .pill { display:inline-flex; align-items:center; min-height:44px; padding:.55rem 1rem; border:1px solid #7960a6; border-radius:999px; color:#f5eaff; text-decoration:none; font-size:.82rem; font-weight:600; }
   .pill:hover { background:#231833; }
   .primary { color:#1a1129; background:#d8c1ff; border-color:#d8c1ff; }
   .primary:hover { background:#eee1ff; }
-  .hero-visual { margin:0; position:relative; min-width:0; padding-bottom:clamp(4.1rem,9vw,7.6rem); }
-  .hero-monitor { border:1px solid #9a77d4a0; border-radius:clamp(.6rem,2vw,1.3rem); padding:clamp(.3rem,.7vw,.65rem); background:linear-gradient(155deg,#2e234a,#0f0b1d); box-shadow:0 34px 70px #020106c0, inset 0 1px #fff3; transform:perspective(1200px) rotateY(-8deg) rotateX(3deg); }
-  .hero-monitor img { display:block; width:100%; height:auto; border-radius:.55rem; }
-  .hardware-card { position:absolute; right:clamp(-1rem,1vw,1rem); bottom:2.4rem; width:43%; padding:.32rem; border:1px solid #a685d8ad; border-radius:.75rem; background:#19122a; box-shadow:0 20px 40px #04020dbd; transform:rotate(4deg); }
-  .hardware-card img { display:block; width:100%; height:auto; border-radius:.45rem; }
-  .hero-visual figcaption { position:absolute; bottom:0; right:0; font-size:.72rem; color:var(--crown-muted); }
+  .hero-link { display:inline-flex; align-items:center; min-height:44px; color:var(--crown-accent); font-size:.82rem; text-underline-offset:.27em; }
+  .hero-visual { margin:0; min-width:0; }
+  .crown-hero-stage { position:relative; isolation:isolate; aspect-ratio:1.54; }
+  .crown-hero-stage::after { content:""; position:absolute; z-index:-1; inset:9% 0 2% 13%; background:radial-gradient(ellipse at 52% 60%,#8664bd32,transparent 67%); }
+  .hero-monitor {
+    position:absolute; inset:12% 0 auto 4%; z-index:1; padding:.5rem;
+    border:1px solid #8d75ae8c; border-radius:.75rem;
+    background:linear-gradient(145deg,#2e2344,#100c1c 60%);
+    box-shadow:0 25px 55px #050308b8, inset 0 1px #f0d9ff20;
+    transform:translate3d(calc(var(--stage-x,0) * -7px),calc(var(--stage-y,0) * -5px),0) perspective(1300px) rotateY(-6deg) rotateX(5deg);
+  }
+  .monitor-title { display:flex; justify-content:space-between; align-items:center; gap:.3rem .8rem; padding:.32rem .36rem .66rem; color:#f0e6ff; font:600 clamp(.62rem,1vw,.82rem)/1.3 var(--font); text-decoration:none; }
+  .monitor-title span { color:var(--crown-muted); font:400 clamp(.56rem,.85vw,.7rem)/1.3 ui-monospace,monospace; text-align:right; }
+  .monitor-title:hover span { color:var(--crown-ink); }
+  .hero-monitor img { display:block; width:100%; height:auto; border-radius:.42rem; }
+  .hero-headset {
+    position:absolute; z-index:2; display:block; width:52%; right:-3%; bottom:-2%;
+    overflow:visible; pointer-events:none;
+    filter:drop-shadow(0 17px 12px #030205e8) drop-shadow(0 -1px 1px #d2baff99) brightness(1.12);
+    transform:translate3d(calc(var(--stage-x,0) * 14px),calc(var(--stage-y,0) * 10px),0) rotate(-7deg);
+  }
+  .signal-trace { position:absolute; z-index:0; width:98%; height:auto; top:0; left:-7%; overflow:visible; opacity:.55; pointer-events:none; }
+  .signal-trace path { fill:none; stroke-width:1.2; vector-effect:non-scaling-stroke; }
+  .trace-base { stroke:#9471c1; }
+  .trace-pulse { stroke:#e0c8ff; stroke-dasharray:.14 .86; stroke-dashoffset:.17; opacity:0; }
+  @media (prefers-reduced-motion:no-preference) {
+    .trace-pulse { animation:signal-read 3.6s ease-in-out .25s both; }
+    .hero-monitor,.hero-headset { transition:transform 240ms ease-out; }
+  }
+  @keyframes signal-read {
+    0% { stroke-dashoffset:.18; opacity:0; }
+    20%,76% { opacity:.8; }
+    100% { stroke-dashoffset:-1; opacity:0; }
+  }
+  .hero-visual figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.18rem 1rem; margin-top:.55rem; font-size:.68rem; }
+  .hero-visual figcaption a { color:var(--crown-muted); }
+  .hero-visual figcaption a:hover { color:var(--crown-ink); }
   figcaption a,.text-link { color:var(--crown-accent); text-underline-offset:.26em; }
-  .stats { position:relative; margin-top:-1.25rem; }
-  .stats dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; border:1px solid var(--crown-line); border-radius:1rem; background:linear-gradient(155deg,#211831,#100d1d 67%); overflow:hidden; }
-  .stats dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:.42rem; padding:clamp(.8rem,2.4vw,1.6rem); border-inline-end:1px solid var(--crown-line); }
-  .stats dl div:last-child { border-inline-end:0; }
-  .stats dt { color:var(--crown-muted); font-size:.78rem; line-height:1.35; }
-  .stats dd { margin:0; font-size:clamp(1.3rem,3.4vw,3.55rem); line-height:1.1; font-weight:600; letter-spacing:-.07em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stats { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:clamp(1.2rem,1.8vw,1.85rem) 0 0; border-block:1px solid var(--crown-line); }
+  .stats div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:.24rem; padding:clamp(.7rem,1.65vw,1.2rem) clamp(.57rem,1.6vw,1.3rem); border-inline-end:1px solid var(--crown-line); }
+  .stats div:first-child { padding-inline-start:0; }
+  .stats div:last-child { border-inline-end:0; }
+  .stats dt { color:var(--crown-muted); font-size:clamp(.69rem,1.06vw,.82rem); line-height:1.35; }
+  .stats dd { margin:0; font-size:clamp(1.5rem,3.3vw,3.25rem); line-height:1.08; font-weight:600; letter-spacing:-.07em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stats dd a { color:inherit; text-decoration:none; }
+  .stats dd a:hover { color:var(--crown-accent); text-decoration:underline; text-underline-offset:.15em; }
   .jump { display:flex; flex-wrap:wrap; gap:.55rem 1.5rem; padding:1.25rem 0; border-bottom:1px solid var(--crown-line); }
   .jump a { display:inline-flex; align-items:center; min-height:2.1rem; color:var(--crown-muted); font-size:.82rem; text-decoration:none; }
   .jump a:hover { color:var(--crown-accent); text-decoration:underline; text-underline-offset:.25em; }
@@ -282,13 +334,41 @@ const decisions = [
   @media (max-width:1000px) { .decision-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:760px) {
     .hero-grid,.section-heading,.pivot-grid { grid-template-columns:1fr; }
-    .hero { padding-top:6.5rem; }
-    .hero-grid { gap:2.3rem; }
-    h1 { font-size:clamp(3.85rem,13vw,6rem); }
-    .stats dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .stats dl div:nth-child(2) { border-inline-end:0; }
-    .stats dl div:nth-child(-n+2) { border-bottom:1px solid var(--crown-line); }
+    .hero { padding-top:2rem; }
+    h1 { font-size:clamp(3.65rem,13vw,6rem); }
+    .hero-copy { grid-row:1; }
+    .hero-visual { grid-row:3; margin:.9rem 0 .7rem; }
+    .stats { grid-row:2; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.15rem; }
+    .stats div:nth-child(2) { border-inline-end:0; }
+    .stats div:nth-child(3) { padding-inline-start:0; }
+    .stats div:nth-child(-n+2) { border-bottom:1px solid var(--crown-line); }
+    .crown-hero-stage { aspect-ratio:1.6; }
+    .hero-monitor { transform:none; left:0; }
+    .hero-headset { right:0; transform:rotate(-7deg); width:48%; }
     .tool-grid { grid-template-columns:1fr; }
   }
-  @media (max-width:470px) { .decision-grid { grid-template-columns:1fr; } .hero-monitor,.hardware-card { transform:none; } }
+  @media (max-width:470px) { .decision-grid { grid-template-columns:1fr; } }
 </style>
+
+
+<script>
+  const stage = document.querySelector<HTMLElement>(".crown-hero-stage");
+  const motion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+
+  if (stage && motion.matches) {
+    stage.addEventListener("pointermove", (event) => {
+      if (!motion.matches) return;
+      const bounds = stage.getBoundingClientRect();
+      stage.style.setProperty("--stage-x", String((event.clientX - bounds.left) / bounds.width - .5));
+      stage.style.setProperty("--stage-y", String((event.clientY - bounds.top) / bounds.height - .5));
+    }, { passive: true });
+
+    const resetParallax = () => {
+      stage.style.removeProperty("--stage-x");
+      stage.style.removeProperty("--stage-y");
+    };
+
+    stage.addEventListener("pointerleave", resetParallax);
+    motion.addEventListener("change", resetParallax);
+  }
+</script>
